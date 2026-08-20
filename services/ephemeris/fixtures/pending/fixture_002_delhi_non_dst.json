@@ -1,0 +1,27 @@
+{
+  "id": "fixture_002_delhi_non_dst",
+  "label": "New Delhi, India — IST, no DST",
+  "covers": ["india_ist", "non_dst", "eastern_longitude", "half_hour_offset"],
+  "birth": {
+    "date": "1990-01-01",
+    "local_time": "12:00:00",
+    "place": "New Delhi, India",
+    "latitude": 28.6139,
+    "longitude": 77.2090,
+    "iana_timezone": "Asia/Kolkata",
+    "time_accuracy": "exact",
+    "fold": 0
+  },
+  "calculation_config": { "zodiac": "sidereal", "ayanamsha": "lahiri", "house_system": "whole_sign", "node_type": "mean" },
+  "expected": {
+    "utc": null, "julian_day": null, "ayanamsha": null,
+    "sun_longitude": null, "moon_longitude": null, "mars_longitude": null,
+    "jupiter_longitude": null, "saturn_longitude": null,
+    "rahu_longitude": null, "ketu_longitude": null,
+    "lagna": null, "rashi": null, "moon_rashi": null,
+    "nakshatra": null, "nakshatra_pada": null, "houses": null, "dashas": null
+  },
+  "tolerances": { "longitude_arcsec": 2.0, "ayanamsha_arcsec": 2.0, "julian_day": 1e-6 },
+  "verification": { "status": "pending_verification", "source": null, "verified_at": null,
+    "notes": "IST is UTC+5:30 (verifies half-hour offset handling). UTC should be 1990-01-01T06:30:00Z." }
+}

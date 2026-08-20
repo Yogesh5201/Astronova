@@ -1,0 +1,24 @@
+{
+  "name": "astrova-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Astrova monorepo — deterministic Vedic astrology engine (services/ephemeris), the typed contract boundary (@astrova/core), a stateless HTTP API (apps/api), and the Expo mobile app (apps/mobile).",
+  "workspaces": [
+    "apps/mobile",
+    "packages/core"
+  ],
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "overrides": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "scripts": {
+    "mobile": "npm run start --workspace apps/mobile",
+    "mobile:android": "npm run android --workspace apps/mobile",
+    "mobile:ios": "npm run ios --workspace apps/mobile",
+    "mobile:typecheck": "npm run typecheck --workspace apps/mobile",
+    "core:test": "npm test --workspace packages/core"
+  }
+}

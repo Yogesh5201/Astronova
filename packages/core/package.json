@@ -1,0 +1,29 @@
+{
+  "name": "@astrova/core",
+  "version": "0.1.0",
+  "description": "The typed boundary for Astrova: TypeScript types and a runtime validator for the deterministic composite-report envelope — an exact mirror of the frozen Python report_contract.py.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "main": "src/index.ts",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "fixtures": "python3 test/gen_fixtures.py",
+    "pretest": "python3 test/gen_fixtures.py",
+    "test": "node test/agreement.ts",
+    "test:only": "node test/agreement.ts"
+  },
+  "keywords": [
+    "astrova",
+    "vedic",
+    "astrology",
+    "contract",
+    "validation"
+  ]
+}

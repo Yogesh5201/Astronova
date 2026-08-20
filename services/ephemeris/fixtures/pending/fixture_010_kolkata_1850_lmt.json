@@ -1,0 +1,27 @@
+{
+  "id": "fixture_010_kolkata_1850_lmt",
+  "label": "Kolkata, 1850 — pre-standard-time Local Mean Time",
+  "covers": ["pre_1900", "historical_lmt", "lower_ephemeris_range", "non_standard_offset", "eastern_longitude"],
+  "birth": {
+    "date": "1850-06-15",
+    "local_time": "12:00:00",
+    "place": "Kolkata, India (pre-IST Local Mean Time)",
+    "latitude": 22.5726,
+    "longitude": 88.3639,
+    "iana_timezone": "Asia/Kolkata",
+    "time_accuracy": "exact",
+    "fold": 0
+  },
+  "calculation_config": { "zodiac": "sidereal", "ayanamsha": "lahiri", "house_system": "whole_sign", "node_type": "mean" },
+  "expected": {
+    "utc": null, "julian_day": null, "ayanamsha": null,
+    "sun_longitude": null, "moon_longitude": null, "mars_longitude": null,
+    "jupiter_longitude": null, "saturn_longitude": null,
+    "rahu_longitude": null, "ketu_longitude": null,
+    "lagna": null, "rashi": null, "moon_rashi": null,
+    "nakshatra": null, "nakshatra_pada": null, "houses": null, "dashas": null
+  },
+  "tolerances": { "longitude_arcsec": 2.0, "ayanamsha_arcsec": 2.0, "julian_day": 1e-6 },
+  "verification": { "status": "pending_verification", "source": null, "verified_at": null,
+    "notes": "Long before Indian Standard Time (adopted 1906), Asia/Kolkata used Calcutta Local Mean Time (+05:53:28), tzname 'LMT'. Local noon -> UTC 1850-06-15T06:06:32Z. Exercises (a) the lower end of the sepl_18/semo_18 data files' 1800-2399 range and (b) a non-standard historical offset that is NOT a whole/half hour. Cross-check planet longitudes vs JPL Horizons; a wrong or rounded historical offset will show up as a longitude error, especially in the fast-moving Moon." }
+}

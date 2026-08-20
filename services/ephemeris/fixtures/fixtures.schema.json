@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Astrova ground-truth fixture",
+  "description": "A birth-data fixture and its INDEPENDENTLY VERIFIED expected outputs. Expected astronomy values MUST originate from a real Swiss Ephemeris run and be cross-checked against an independent authoritative reference before status is promoted from 'pending_verification' to 'independently_verified'. Never fabricate expected values.",
+  "type": "object",
+  "required": ["id", "birth", "calculation_config", "expected", "verification"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^fixture_[0-9]{3}" },
+    "label": { "type": "string" },
+    "covers": {
+      "type": "array",
+      "description": "Boundary/edge conditions this fixture is intended to exercise.",
+      "items": { "type": "string" }
+    },
+    "birth": {
+      "type": "object",
+      "required": ["date", "local_time", "latitude", "longitude", "iana_timezone"],
+      "additionalProperties": false,
+      "properties": {
+        "date": { "type": "string", "pattern": "^-?\\d{4}-\\d{2}-\\d{2}$" },
+        "local_time": { "type": "string", "pattern": "^\\d{2}:\\d{2}(:\\d{2})?$" },
+        "place": { "type": "string" },
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+        "iana_timezone": { "type": "string" },
+        "time_accuracy": { "enum": ["exact", "approximate", "unknown"] },
+        "fold": { "enum": [0, 1] }
+      }
+    },
+    "calculation_config": {
+      "type": "object",
+      "required": ["zodiac", "ayanamsha", "house_system", "node_type"],
+      "properties": {
+        "zodiac": { "const": "sidereal" },
+        "ayanamsha": { "type": "string" },
+        "house_system": { "type": "string" },
+        "node_type": { "enum": ["mean", "true"] }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "description": "null until a real engine run populates values; then cross-checked.",
+      "properties": {
+        "utc": { "type": ["string", "null"] },
+        "julian_day": { "type": ["number", "null"] },
+        "ayanamsha": { "type": ["number", "null"] },
+        "sun_longitude": { "type": ["number", "null"] },
+        "moon_longitude": { "type": ["number", "null"] },
+        "mars_longitude": { "type": ["number", "null"] },
+        "jupiter_longitude": { "type": ["number", "null"] },
+        "saturn_longitude": { "type": ["number", "null"] },
+        "rahu_longitude": { "type": ["number", "null"] },
+        "ketu_longitude": { "type": ["number", "null"] },
+        "lagna": { "type": ["number", "null"] },
+        "rashi": { "type": ["string", "null"] },
+        "moon_rashi": { "type": ["string", "null"] },
+        "nakshatra": { "type": ["string", "null"] },
+        "nakshatra_pada": { "type": ["integer", "null"] },
+        "houses": { "type": ["object", "null"] },
+        "dashas": { "type": ["object", "null"] }
+      }
+    },
+    "tolerances": {
+      "type": "object",
+      "description": "Numeric tolerances for regression comparison (never widened just to pass).",
+      "properties": {
+        "longitude_arcsec": { "type": "number" },
+        "ayanamsha_arcsec": { "type": "number" },
+        "julian_day": { "type": "number" }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["pending_verification", "independently_verified", "frozen_golden"] },
+        "source": { "type": ["string", "null"], "description": "independent reference used (e.g. JPL Horizons, published ephemeris, trusted Jyotish software + version)" },
+        "verified_at": { "type": ["string", "null"] },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

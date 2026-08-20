@@ -1,0 +1,27 @@
+{
+  "id": "fixture_011_pontianak_equator",
+  "label": "Pontianak, Indonesia — on the equator (latitude 0)",
+  "covers": ["equator", "zero_latitude", "date_rollover_backward", "near_equinox", "southern_asia"],
+  "birth": {
+    "date": "1995-09-23",
+    "local_time": "06:00:00",
+    "place": "Pontianak (Equator Monument), Indonesia",
+    "latitude": 0.0,
+    "longitude": 109.3333,
+    "iana_timezone": "Asia/Pontianak",
+    "time_accuracy": "exact",
+    "fold": 0
+  },
+  "calculation_config": { "zodiac": "sidereal", "ayanamsha": "lahiri", "house_system": "whole_sign", "node_type": "mean" },
+  "expected": {
+    "utc": null, "julian_day": null, "ayanamsha": null,
+    "sun_longitude": null, "moon_longitude": null, "mars_longitude": null,
+    "jupiter_longitude": null, "saturn_longitude": null,
+    "rahu_longitude": null, "ketu_longitude": null,
+    "lagna": null, "rashi": null, "moon_rashi": null,
+    "nakshatra": null, "nakshatra_pada": null, "houses": null, "dashas": null
+  },
+  "tolerances": { "longitude_arcsec": 2.0, "ayanamsha_arcsec": 2.0, "julian_day": 1e-6 },
+  "verification": { "status": "pending_verification", "source": null, "verified_at": null,
+    "notes": "Latitude exactly 0 (equator) — the opposite extreme from fixture_006. WIB is UTC+7; local 06:00 -> UTC 1995-09-22T23:00:00Z (previous calendar day, a backward date rollover). Timed near the September equinox (Sun near tropical 0°). Verifies ascendant/whole-sign house math at zero latitude and correct backward date handling. Cross-check lagna vs trusted Jyotish software; planets vs JPL Horizons." }
+}

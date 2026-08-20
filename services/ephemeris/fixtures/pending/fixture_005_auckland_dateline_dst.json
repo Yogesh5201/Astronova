@@ -1,0 +1,27 @@
+{
+  "id": "fixture_005_auckland_dateline_dst",
+  "label": "Auckland — near date line, NZDT (DST active)",
+  "covers": ["date_line", "southern_hemisphere", "dst_active", "year_boundary"],
+  "birth": {
+    "date": "1999-12-31",
+    "local_time": "23:30:00",
+    "place": "Auckland, New Zealand",
+    "latitude": -36.8485,
+    "longitude": 174.7633,
+    "iana_timezone": "Pacific/Auckland",
+    "time_accuracy": "exact",
+    "fold": 0
+  },
+  "calculation_config": { "zodiac": "sidereal", "ayanamsha": "lahiri", "house_system": "whole_sign", "node_type": "mean" },
+  "expected": {
+    "utc": null, "julian_day": null, "ayanamsha": null,
+    "sun_longitude": null, "moon_longitude": null, "mars_longitude": null,
+    "jupiter_longitude": null, "saturn_longitude": null,
+    "rahu_longitude": null, "ketu_longitude": null,
+    "lagna": null, "rashi": null, "moon_rashi": null,
+    "nakshatra": null, "nakshatra_pada": null, "houses": null, "dashas": null
+  },
+  "tolerances": { "longitude_arcsec": 2.0, "ayanamsha_arcsec": 2.0, "julian_day": 1e-6 },
+  "verification": { "status": "pending_verification", "source": null, "verified_at": null,
+    "notes": "NZDT is UTC+13 in summer. UTC should be 1999-12-31T10:30:00Z. Verifies southern-hemisphere + large positive offset + year boundary." }
+}

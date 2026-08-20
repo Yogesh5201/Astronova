@@ -1,0 +1,27 @@
+{
+  "id": "fixture_012_delhi_true_node",
+  "label": "New Delhi 1990 — True Node variant (node_type differential)",
+  "covers": ["true_node", "node_type_variant", "config_coverage", "india_ist"],
+  "birth": {
+    "date": "1990-01-01",
+    "local_time": "12:00:00",
+    "place": "New Delhi, India",
+    "latitude": 28.6139,
+    "longitude": 77.2090,
+    "iana_timezone": "Asia/Kolkata",
+    "time_accuracy": "exact",
+    "fold": 0
+  },
+  "calculation_config": { "zodiac": "sidereal", "ayanamsha": "lahiri", "house_system": "whole_sign", "node_type": "true" },
+  "expected": {
+    "utc": null, "julian_day": null, "ayanamsha": null,
+    "sun_longitude": null, "moon_longitude": null, "mars_longitude": null,
+    "jupiter_longitude": null, "saturn_longitude": null,
+    "rahu_longitude": null, "ketu_longitude": null,
+    "lagna": null, "rashi": null, "moon_rashi": null,
+    "nakshatra": null, "nakshatra_pada": null, "houses": null, "dashas": null
+  },
+  "tolerances": { "longitude_arcsec": 2.0, "ayanamsha_arcsec": 2.0, "julian_day": 1e-6 },
+  "verification": { "status": "pending_verification", "source": null, "verified_at": null,
+    "notes": "Identical instant to fixture_002 (Delhi, 1990-01-01 12:00 IST) but node_type=true instead of mean. Differential check: Sun/Moon/Mars/Jupiter/Saturn longitudes and the ascendant MUST match fixture_002 to within tolerance; ONLY rahu_longitude/ketu_longitude differ (true node oscillates around the mean node by up to ~1.5°). Ketu must still equal Rahu+180° exactly. Cross-check true-node Rahu vs JPL Horizons true node / trusted Jyotish software set to True Node." }
+}

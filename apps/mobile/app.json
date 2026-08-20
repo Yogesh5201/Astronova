@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Astrova",
+    "slug": "yogesh-kumar",
+    "scheme": "astrova",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0B2B",
+    "newArchEnabled": true,
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.astrova.app"
+    },
+    "android": {
+      "package": "com.astrova.app",
+      "versionCode": 1
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "apiBaseUrl": "http://127.0.0.1:8000",
+      "router": {},
+      "eas": {
+        "projectId": "0a1cc5b7-2563-4d75-9e14-e5319197d6d2"
+      }
+    },
+    "owner": "yogeshkumar697s-team"
+  }
+}

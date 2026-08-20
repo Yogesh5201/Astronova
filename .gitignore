@@ -1,0 +1,36 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.env
+
+# --- Swiss Ephemeris data files (large binaries; provisioned per-machine) ---
+# Do NOT commit ephemeris data files to the repo.
+*.se1
+*.se2
+ephe/
+services/ephemeris/ephe/
+
+# --- Node / Expo (added in later phases) ---
+node_modules/
+.expo/
+dist/
+*.log
+
+# --- Native build output (CNG/EAS regenerates these from app.json; do not commit) ---
+# Keeping these out of version control also makes EAS treat apps/mobile as a
+# managed project and run a clean prebuild on its Linux builders.
+apps/mobile/android/
+apps/mobile/ios/
+*.apk
+*.aab
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

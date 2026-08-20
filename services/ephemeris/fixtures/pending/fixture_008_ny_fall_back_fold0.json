@@ -1,0 +1,27 @@
+{
+  "id": "fixture_008_ny_fall_back_fold0",
+  "label": "New York — fall-back overlap, fold=0 (first occurrence, EDT)",
+  "covers": ["dst_ambiguous", "fall_back_overlap", "fold_0", "western_longitude"],
+  "birth": {
+    "date": "2023-11-05",
+    "local_time": "01:30:00",
+    "place": "New York, USA",
+    "latitude": 40.7128,
+    "longitude": -74.0060,
+    "iana_timezone": "America/New_York",
+    "time_accuracy": "exact",
+    "fold": 0
+  },
+  "calculation_config": { "zodiac": "sidereal", "ayanamsha": "lahiri", "house_system": "whole_sign", "node_type": "mean" },
+  "expected": {
+    "utc": null, "julian_day": null, "ayanamsha": null,
+    "sun_longitude": null, "moon_longitude": null, "mars_longitude": null,
+    "jupiter_longitude": null, "saturn_longitude": null,
+    "rahu_longitude": null, "ketu_longitude": null,
+    "lagna": null, "rashi": null, "moon_rashi": null,
+    "nakshatra": null, "nakshatra_pada": null, "houses": null, "dashas": null
+  },
+  "tolerances": { "longitude_arcsec": 2.0, "ayanamsha_arcsec": 2.0, "julian_day": 1e-6 },
+  "verification": { "status": "pending_verification", "source": null, "verified_at": null,
+    "notes": "01:30 local occurs TWICE (fall-back overlap 02:00->01:00, EDT->EST). fold=0 selects the FIRST occurrence (EDT, UTC-4): UTC 2023-11-05T05:30:00Z. Engine must flag meta.dst_ambiguous=true. Pair with fixture_009 (identical wall clock, fold=1) — the two must resolve to instants exactly one hour apart." }
+}

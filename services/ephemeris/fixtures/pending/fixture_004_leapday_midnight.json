@@ -1,0 +1,27 @@
+{
+  "id": "fixture_004_leapday_midnight",
+  "label": "Leap-day midnight — Mumbai",
+  "covers": ["leap_day", "midnight", "local_date_boundary", "eastern_longitude"],
+  "birth": {
+    "date": "2000-02-29",
+    "local_time": "00:00:00",
+    "place": "Mumbai, India",
+    "latitude": 19.0760,
+    "longitude": 72.8777,
+    "iana_timezone": "Asia/Kolkata",
+    "time_accuracy": "exact",
+    "fold": 0
+  },
+  "calculation_config": { "zodiac": "sidereal", "ayanamsha": "lahiri", "house_system": "whole_sign", "node_type": "mean" },
+  "expected": {
+    "utc": null, "julian_day": null, "ayanamsha": null,
+    "sun_longitude": null, "moon_longitude": null, "mars_longitude": null,
+    "jupiter_longitude": null, "saturn_longitude": null,
+    "rahu_longitude": null, "ketu_longitude": null,
+    "lagna": null, "rashi": null, "moon_rashi": null,
+    "nakshatra": null, "nakshatra_pada": null, "houses": null, "dashas": null
+  },
+  "tolerances": { "longitude_arcsec": 2.0, "ayanamsha_arcsec": 2.0, "julian_day": 1e-6 },
+  "verification": { "status": "pending_verification", "source": null, "verified_at": null,
+    "notes": "Local midnight on a leap day. UTC crosses back to 2000-02-28T18:30:00Z. Verifies leap-day + date-rollover handling." }
+}

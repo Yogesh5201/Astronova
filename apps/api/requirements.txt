@@ -1,0 +1,15 @@
+# Astrova API — dependencies for the HTTP layer.
+#
+# The API is a THIN wrapper over the deterministic engine, so it inherits the
+# engine's runtime dependencies (Swiss Ephemeris binding + tz data) verbatim
+# rather than restating them here. This keeps the two dependency sets from
+# drifting apart.
+-r ../../services/ephemeris/requirements.txt
+
+# The web layer itself:
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.29
+
+# Starlette's TestClient (used by the API test suite for HTTP-level tests)
+# is backed by httpx:
+httpx>=0.27

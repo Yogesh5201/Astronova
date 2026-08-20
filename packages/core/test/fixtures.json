@@ -1,0 +1,3261 @@
+{
+  "meta": {
+    "purpose": "cross-language agreement fixtures for @astrova/core",
+    "python_source": "astrova_ephemeris.report_contract.validate_report",
+    "report_version": 1,
+    "sections": [
+      "vargas",
+      "aspects",
+      "dignities",
+      "ashtakavarga",
+      "shadbala",
+      "yogas",
+      "gochara"
+    ],
+    "n_cases": 57
+  },
+  "schema": {
+    "contract_version": 1,
+    "envelope": {
+      "kind": "dict",
+      "extra": "forbid",
+      "required": {
+        "report_version": {
+          "kind": "const",
+          "value": 1
+        },
+        "conventions": {
+          "kind": "dict",
+          "extra": "forbid",
+          "required": {
+            "system": {
+              "kind": "const",
+              "value": "astrova_composite_report"
+            },
+            "report_version": {
+              "kind": "const",
+              "value": 1
+            },
+            "scope": {
+              "kind": "str"
+            },
+            "sections": {
+              "kind": "const",
+              "value": [
+                "vargas",
+                "aspects",
+                "dignities",
+                "ashtakavarga",
+                "shadbala",
+                "yogas",
+                "gochara"
+              ]
+            },
+            "verification": {
+              "kind": "str"
+            }
+          }
+        },
+        "chart": {
+          "kind": "dict",
+          "extra": "allow",
+          "required": {
+            "birth": {
+              "kind": "dict"
+            },
+            "meta": {
+              "kind": "dict"
+            },
+            "ascendant": {
+              "kind": "dict"
+            },
+            "midheaven": {
+              "kind": "dict"
+            },
+            "planets": {
+              "kind": "list",
+              "items": {
+                "kind": "any"
+              }
+            },
+            "houses": {
+              "kind": "list",
+              "items": {
+                "kind": "any"
+              }
+            }
+          },
+          "optional": {
+            "dashas": {
+              "kind": "any"
+            }
+          }
+        },
+        "sections": {
+          "kind": "custom",
+          "name": "sections_map",
+          "describe": "object whose keys are a subset of DERIVED_SECTIONS; each value is an engine payload carrying its own 'conventions', or {'available': false, 'reason': <str>}"
+        },
+        "highlights": {
+          "kind": "list",
+          "items": {
+            "kind": "str"
+          }
+        },
+        "verification": {
+          "kind": "dict",
+          "extra": "forbid",
+          "required": {
+            "note": {
+              "kind": "str"
+            },
+            "pending_stage1_crosscheck": {
+              "kind": "list",
+              "items": {
+                "kind": "str_in",
+                "universe": [
+                  "vargas",
+                  "aspects",
+                  "dignities",
+                  "ashtakavarga",
+                  "shadbala",
+                  "yogas",
+                  "gochara"
+                ]
+              }
+            },
+            "deferred": {
+              "kind": "list",
+              "items": {
+                "kind": "dict",
+                "extra": "forbid",
+                "required": {
+                  "section": {
+                    "kind": "str_in",
+                    "universe": [
+                      "vargas",
+                      "aspects",
+                      "dignities",
+                      "ashtakavarga",
+                      "shadbala",
+                      "yogas",
+                      "gochara"
+                    ]
+                  },
+                  "name": {
+                    "kind": "str_or_null"
+                  },
+                  "reason": {
+                    "kind": "str_or_null"
+                  }
+                }
+              }
+            },
+            "per_section": {
+              "kind": "list",
+              "items": {
+                "kind": "dict",
+                "extra": "forbid",
+                "required": {
+                  "section": {
+                    "kind": "str_in",
+                    "universe": [
+                      "vargas",
+                      "aspects",
+                      "dignities",
+                      "ashtakavarga",
+                      "shadbala",
+                      "yogas",
+                      "gochara"
+                    ]
+                  },
+                  "system": {
+                    "kind": "str_or_null"
+                  },
+                  "pending_stage1_crosscheck": {
+                    "kind": "bool"
+                  }
+                },
+                "optional": {
+                  "verification": {
+                    "kind": "str"
+                  },
+                  "undisputed_asserted": {
+                    "kind": "any"
+                  },
+                  "convention_flagged": {
+                    "kind": "any"
+                  },
+                  "deferred": {
+                    "kind": "list",
+                    "items": {
+                      "kind": "any"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sections_universe": [
+      "vargas",
+      "aspects",
+      "dignities",
+      "ashtakavarga",
+      "shadbala",
+      "yogas",
+      "gochara"
+    ]
+  },
+  "conventions": {
+    "system": "astrova_report_contract",
+    "contract_version": 1,
+    "report_version": 1,
+    "scope": "the frozen, versioned SHAPE of the composite-report envelope emitted by service.full_report — the boundary consumed by the reviewed rule engine, the AI interpretation layer, the app, and @astrova/core. Validates the outer envelope only; each section's payload internals are owned by that engine's own contract, and the chart body by contract.py.",
+    "verification": "Pure structural validation, stdlib-only. validate_report never raises and never mutates input. Contract version is pinned to report.REPORT_VERSION (asserted at import) so the checker cannot drift from the envelope. Structural validity says NOTHING about astrological verification: a valid report may still carry sections pending stage-1 independent cross-check — see the report's 'verification' block."
+  },
+  "cases": [
+    {
+      "name": "valid_minimal",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": []
+    },
+    {
+      "name": "valid_full",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null,
+          "extra_engine_block": {
+            "anything": "allowed here"
+          }
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "astrova_vargas"
+            }
+          },
+          "aspects": {
+            "conventions": {
+              "system": "astrova_aspects"
+            }
+          },
+          "dignities": {
+            "conventions": {
+              "system": "astrova_dignities"
+            }
+          },
+          "ashtakavarga": {
+            "conventions": {
+              "system": "astrova_ashtakavarga"
+            }
+          },
+          "shadbala": {
+            "conventions": {
+              "system": "astrova_shadbala"
+            }
+          },
+          "yogas": {
+            "conventions": {
+              "system": "astrova_yogas"
+            }
+          },
+          "gochara": {
+            "available": false,
+            "reason": "no transit chart provided"
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "aggregate note",
+          "pending_stage1_crosscheck": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas"
+          ],
+          "deferred": [
+            {
+              "section": "aspects",
+              "name": "some_yoga",
+              "reason": "needs review"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "astrova_vargas",
+              "pending_stage1_crosscheck": false,
+              "verification": "pending stage-1 independent cross-check",
+              "convention_flagged": {
+                "count": 3
+              }
+            },
+            {
+              "section": "aspects",
+              "system": "astrova_aspects",
+              "pending_stage1_crosscheck": true,
+              "undisputed_asserted": [
+                "degrees_per_sign_is_30"
+              ],
+              "deferred": [
+                {
+                  "name": "some_yoga",
+                  "reason": "needs review"
+                }
+              ]
+            },
+            {
+              "section": "dignities",
+              "system": "astrova_dignities",
+              "pending_stage1_crosscheck": false
+            },
+            {
+              "section": "ashtakavarga",
+              "system": "astrova_ashtakavarga",
+              "pending_stage1_crosscheck": true
+            },
+            {
+              "section": "shadbala",
+              "system": "astrova_shadbala",
+              "pending_stage1_crosscheck": false
+            },
+            {
+              "section": "yogas",
+              "system": "astrova_yogas",
+              "pending_stage1_crosscheck": true
+            },
+            {
+              "section": "gochara",
+              "system": null,
+              "pending_stage1_crosscheck": false
+            }
+          ]
+        }
+      },
+      "violations": []
+    },
+    {
+      "name": "valid_available_true_with_conventions",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "available": true,
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": []
+    },
+    {
+      "name": "top_none",
+      "doc": null,
+      "violations": [
+        "report: expected object, got NoneType"
+      ]
+    },
+    {
+      "name": "top_int",
+      "doc": 42,
+      "violations": [
+        "report: expected object, got int"
+      ]
+    },
+    {
+      "name": "top_str",
+      "doc": "nope",
+      "violations": [
+        "report: expected object, got str"
+      ]
+    },
+    {
+      "name": "top_list",
+      "doc": [],
+      "violations": [
+        "report: expected object, got list"
+      ]
+    },
+    {
+      "name": "top_extra_key",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        },
+        "surprise": 1
+      },
+      "violations": [
+        "report: unexpected key 'surprise'"
+      ]
+    },
+    {
+      "name": "top_missing_conventions",
+      "doc": {
+        "system": "astrova_composite_report",
+        "report_version": 1,
+        "scope": "agreement-fixture",
+        "sections": [
+          "vargas",
+          "aspects",
+          "dignities",
+          "ashtakavarga",
+          "shadbala",
+          "yogas",
+          "gochara"
+        ],
+        "verification": "agreement-fixture"
+      },
+      "violations": [
+        "report: missing required key 'conventions'",
+        "report: missing required key 'chart'",
+        "report.sections: expected an object mapping section -> output, got list",
+        "report: missing required key 'highlights'",
+        "report.verification: expected object, got str",
+        "report: unexpected key 'system'",
+        "report: unexpected key 'scope'"
+      ]
+    },
+    {
+      "name": "top_missing_many",
+      "doc": {
+        "report_version": 1,
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report: missing required key 'conventions'",
+        "report: missing required key 'chart'",
+        "report: missing required key 'sections'"
+      ]
+    },
+    {
+      "name": "report_version_wrong_int",
+      "doc": {
+        "report_version": -999,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.report_version: expected 1 (int), got -999 (int)"
+      ]
+    },
+    {
+      "name": "report_version_bool_true",
+      "doc": {
+        "report_version": true,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.report_version: expected 1 (int), got True (bool)"
+      ]
+    },
+    {
+      "name": "report_version_str",
+      "doc": {
+        "report_version": "1",
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.report_version: expected 1 (int), got '1' (str)"
+      ]
+    },
+    {
+      "name": "report_version_null",
+      "doc": {
+        "report_version": null,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.report_version: expected 1 (int), got None (NoneType)"
+      ]
+    },
+    {
+      "name": "conventions_not_dict",
+      "doc": {
+        "report_version": 1,
+        "conventions": [],
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.conventions: expected object, got list"
+      ]
+    },
+    {
+      "name": "conventions_system_wrong",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "something_else",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.conventions.system: expected 'astrova_composite_report' (str), got 'something_else' (str)"
+      ]
+    },
+    {
+      "name": "conventions_report_version_wrong",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 2,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.conventions.report_version: expected 1 (int), got 2 (int)"
+      ]
+    },
+    {
+      "name": "conventions_scope_wrong_type",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": 5,
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.conventions.scope: expected str, got int"
+      ]
+    },
+    {
+      "name": "conventions_sections_reordered",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "gochara",
+            "yogas",
+            "shadbala",
+            "ashtakavarga",
+            "dignities",
+            "aspects",
+            "vargas"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.conventions.sections: expected ['vargas', 'aspects', 'dignities', 'ashtakavarga', 'shadbala', 'yogas', 'gochara'] (list), got ['gochara', 'yogas', 'shadbala', 'ashtakavarga', 'dignities', 'aspects', 'vargas'] (list)"
+      ]
+    },
+    {
+      "name": "conventions_sections_not_list",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": "vargas",
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.conventions.sections: expected ['vargas', 'aspects', 'dignities', 'ashtakavarga', 'shadbala', 'yogas', 'gochara'] (list), got 'vargas' (str)"
+      ]
+    },
+    {
+      "name": "conventions_verification_missing",
+      "doc": "agreement-fixture",
+      "violations": [
+        "report: expected object, got str"
+      ]
+    },
+    {
+      "name": "conventions_extra_key",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture",
+          "extra": 1
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.conventions: unexpected key 'extra'"
+      ]
+    },
+    {
+      "name": "chart_missing",
+      "doc": {
+        "birth": {},
+        "meta": {},
+        "ascendant": {},
+        "midheaven": {},
+        "planets": [],
+        "houses": [],
+        "dashas": null
+      },
+      "violations": [
+        "report: missing required key 'report_version'",
+        "report: missing required key 'conventions'",
+        "report: missing required key 'chart'",
+        "report: missing required key 'sections'",
+        "report: missing required key 'highlights'",
+        "report: missing required key 'verification'",
+        "report: unexpected key 'birth'",
+        "report: unexpected key 'meta'",
+        "report: unexpected key 'ascendant'",
+        "report: unexpected key 'midheaven'",
+        "report: unexpected key 'planets'",
+        "report: unexpected key 'houses'",
+        "report: unexpected key 'dashas'"
+      ]
+    },
+    {
+      "name": "chart_not_dict",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": "x",
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.chart: expected object, got str"
+      ]
+    },
+    {
+      "name": "chart_birth_wrong_type",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": [],
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.chart.birth: expected object, got list"
+      ]
+    },
+    {
+      "name": "chart_planets_not_list",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": {},
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.chart.planets: expected list, got dict"
+      ]
+    },
+    {
+      "name": "chart_missing_midheaven",
+      "doc": {},
+      "violations": [
+        "report: missing required key 'report_version'",
+        "report: missing required key 'conventions'",
+        "report: missing required key 'chart'",
+        "report: missing required key 'sections'",
+        "report: missing required key 'highlights'",
+        "report: missing required key 'verification'"
+      ]
+    },
+    {
+      "name": "chart_extra_key_allowed",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null,
+          "custom_block": {
+            "ok": true
+          }
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": []
+    },
+    {
+      "name": "chart_dashas_absent_ok",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": []
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": []
+    },
+    {
+      "name": "sections_not_dict",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": [],
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.sections: expected an object mapping section -> output, got list"
+      ]
+    },
+    {
+      "name": "sections_unknown_key",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          },
+          "foo": {
+            "conventions": {}
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.sections: unknown section key 'foo' (allowed: vargas, aspects, dignities, ashtakavarga, shadbala, yogas, gochara)"
+      ]
+    },
+    {
+      "name": "sections_unknown_key_with_quote",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          },
+          "va'rgas": {
+            "conventions": {}
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.sections: unknown section key \"va'rgas\" (allowed: vargas, aspects, dignities, ashtakavarga, shadbala, yogas, gochara)"
+      ]
+    },
+    {
+      "name": "section_value_not_dict",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": "x"
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.sections.vargas: expected an object (engine output or {'available': false, 'reason': ...}), got str"
+      ]
+    },
+    {
+      "name": "section_engine_missing_conventions",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "data": 1
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.sections.vargas: engine section missing 'conventions' object"
+      ]
+    },
+    {
+      "name": "section_available_not_bool",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "available": "yes"
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.sections.vargas.available: expected bool, got str"
+      ]
+    },
+    {
+      "name": "section_unavailable_missing_reason",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "available": false
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.sections.vargas: unavailable section missing 'reason'"
+      ]
+    },
+    {
+      "name": "section_unavailable_reason_wrong_type",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "available": false,
+            "reason": 7
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.sections.vargas.reason: expected str, got int"
+      ]
+    },
+    {
+      "name": "section_available_true_missing_conventions",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "available": true
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.sections.vargas: available section missing 'conventions' object"
+      ]
+    },
+    {
+      "name": "highlights_not_list",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": "x",
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.highlights: expected list, got str"
+      ]
+    },
+    {
+      "name": "highlights_item_not_str",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "ok",
+          3,
+          "also ok"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.highlights[1]: expected str, got int"
+      ]
+    },
+    {
+      "name": "verification_missing",
+      "doc": {
+        "note": "n",
+        "pending_stage1_crosscheck": [
+          "vargas"
+        ],
+        "deferred": [
+          {
+            "section": "vargas",
+            "name": "x",
+            "reason": "y"
+          }
+        ],
+        "per_section": [
+          {
+            "section": "vargas",
+            "system": "x",
+            "pending_stage1_crosscheck": true
+          }
+        ]
+      },
+      "violations": [
+        "report: missing required key 'report_version'",
+        "report: missing required key 'conventions'",
+        "report: missing required key 'chart'",
+        "report: missing required key 'sections'",
+        "report: missing required key 'highlights'",
+        "report: missing required key 'verification'",
+        "report: unexpected key 'note'",
+        "report: unexpected key 'pending_stage1_crosscheck'",
+        "report: unexpected key 'deferred'",
+        "report: unexpected key 'per_section'"
+      ]
+    },
+    {
+      "name": "verification_not_dict",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": []
+      },
+      "violations": [
+        "report.verification: expected object, got list"
+      ]
+    },
+    {
+      "name": "verification_note_wrong_type",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": 1,
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.verification.note: expected str, got int"
+      ]
+    },
+    {
+      "name": "verification_extra_key",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ],
+          "bogus": 1
+        }
+      },
+      "violations": [
+        "report.verification: unexpected key 'bogus'"
+      ]
+    },
+    {
+      "name": "verification_pending_not_list",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": "x",
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.verification.pending_stage1_crosscheck: expected list, got str"
+      ]
+    },
+    {
+      "name": "verification_pending_bad_section",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "not_a_section"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.verification.pending_stage1_crosscheck[0]: 'not_a_section' is not one of vargas, aspects, dignities, ashtakavarga, shadbala, yogas, gochara"
+      ]
+    },
+    {
+      "name": "verification_pending_wrong_item_type",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            3
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.verification.pending_stage1_crosscheck[0]: expected str, got int"
+      ]
+    },
+    {
+      "name": "verification_deferred_item_extra_key",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y",
+              "oops": 1
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.verification.deferred[0]: unexpected key 'oops'"
+      ]
+    },
+    {
+      "name": "verification_deferred_item_missing_section",
+      "doc": "vargas",
+      "violations": [
+        "report: expected object, got str"
+      ]
+    },
+    {
+      "name": "verification_deferred_name_wrong_type",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": 5,
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.verification.deferred[0].name: expected str or null, got int"
+      ]
+    },
+    {
+      "name": "verification_deferred_name_null_ok",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": null,
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": []
+    },
+    {
+      "name": "verification_persection_extra_key",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true,
+              "oops": 1
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.verification.per_section[0]: unexpected key 'oops'"
+      ]
+    },
+    {
+      "name": "verification_persection_missing_pending",
+      "doc": true,
+      "violations": [
+        "report: expected object, got bool"
+      ]
+    },
+    {
+      "name": "verification_persection_pending_not_bool",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": "no"
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.verification.per_section[0].pending_stage1_crosscheck: expected bool, got str"
+      ]
+    },
+    {
+      "name": "verification_persection_system_null_ok",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": null,
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        }
+      },
+      "violations": []
+    },
+    {
+      "name": "verification_persection_verification_wrong_type",
+      "doc": {
+        "report_version": 1,
+        "conventions": {
+          "system": "astrova_composite_report",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          }
+        },
+        "highlights": [
+          "h"
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true,
+              "verification": 1
+            }
+          ]
+        }
+      },
+      "violations": [
+        "report.verification.per_section[0].verification: expected str, got int"
+      ]
+    },
+    {
+      "name": "many_violations",
+      "doc": {
+        "report_version": "bad",
+        "conventions": {
+          "system": "wrong",
+          "report_version": 1,
+          "scope": "agreement-fixture",
+          "sections": [
+            "vargas",
+            "aspects",
+            "dignities",
+            "ashtakavarga",
+            "shadbala",
+            "yogas",
+            "gochara"
+          ],
+          "verification": "agreement-fixture"
+        },
+        "chart": {
+          "birth": {},
+          "meta": {},
+          "ascendant": {},
+          "midheaven": {},
+          "planets": [],
+          "houses": [],
+          "dashas": null
+        },
+        "sections": {
+          "vargas": {
+            "conventions": {
+              "system": "x"
+            }
+          },
+          "foo": {
+            "conventions": {}
+          }
+        },
+        "highlights": [
+          1,
+          2
+        ],
+        "verification": {
+          "note": "n",
+          "pending_stage1_crosscheck": [
+            "vargas"
+          ],
+          "deferred": [
+            {
+              "section": "vargas",
+              "name": "x",
+              "reason": "y"
+            }
+          ],
+          "per_section": [
+            {
+              "section": "vargas",
+              "system": "x",
+              "pending_stage1_crosscheck": true
+            }
+          ]
+        },
+        "extra_top": 1
+      },
+      "violations": [
+        "report.report_version: expected 1 (int), got 'bad' (str)",
+        "report.conventions.system: expected 'astrova_composite_report' (str), got 'wrong' (str)",
+        "report.sections: unknown section key 'foo' (allowed: vargas, aspects, dignities, ashtakavarga, shadbala, yogas, gochara)",
+        "report.highlights[0]: expected str, got int",
+        "report.highlights[1]: expected str, got int",
+        "report: unexpected key 'extra_top'"
+      ]
+    }
+  ]
+}

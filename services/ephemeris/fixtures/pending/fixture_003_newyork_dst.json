@@ -1,0 +1,27 @@
+{
+  "id": "fixture_003_newyork_dst",
+  "label": "New York — EDT (DST active)",
+  "covers": ["dst_active", "western_longitude", "northern_hemisphere"],
+  "birth": {
+    "date": "1985-07-04",
+    "local_time": "09:15:00",
+    "place": "New York, USA",
+    "latitude": 40.7128,
+    "longitude": -74.0060,
+    "iana_timezone": "America/New_York",
+    "time_accuracy": "exact",
+    "fold": 0
+  },
+  "calculation_config": { "zodiac": "sidereal", "ayanamsha": "lahiri", "house_system": "whole_sign", "node_type": "mean" },
+  "expected": {
+    "utc": null, "julian_day": null, "ayanamsha": null,
+    "sun_longitude": null, "moon_longitude": null, "mars_longitude": null,
+    "jupiter_longitude": null, "saturn_longitude": null,
+    "rahu_longitude": null, "ketu_longitude": null,
+    "lagna": null, "rashi": null, "moon_rashi": null,
+    "nakshatra": null, "nakshatra_pada": null, "houses": null, "dashas": null
+  },
+  "tolerances": { "longitude_arcsec": 2.0, "ayanamsha_arcsec": 2.0, "julian_day": 1e-6 },
+  "verification": { "status": "pending_verification", "source": null, "verified_at": null,
+    "notes": "EDT is UTC-4 in July (DST). UTC should be 1985-07-04T13:15:00Z, NOT -5 (EST)." }
+}

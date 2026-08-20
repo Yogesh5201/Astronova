@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astrova-ephemeris"
+version = "0.1.0"
+description = "Astrova authoritative astronomical calculation service (Swiss Ephemeris, Lahiri sidereal). Deterministic source of truth for all Vedic chart data."
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }  # inherited from Swiss Ephemeris; see README -> Licensing
+dependencies = [
+  "pyswisseph>=2.10.3.2,<3",
+  "tzdata>=2024.1",
+]
+
+[project.scripts]
+astrova-verify = "astrova_ephemeris.__main__:verify"
+astrova-inspect = "astrova_ephemeris.__main__:inspect"
+astrova-dasha = "astrova_ephemeris.__main__:dasha"
+astrova-varga = "astrova_ephemeris.__main__:varga"
+astrova-aspects = "astrova_ephemeris.__main__:aspects"
+astrova-dignities = "astrova_ephemeris.__main__:dignities"
+astrova-ashtakavarga = "astrova_ephemeris.__main__:ashtakavarga"
+astrova-gochara = "astrova_ephemeris.__main__:gochara"
+astrova-shadbala = "astrova_ephemeris.__main__:shadbala"
+astrova-yogas = "astrova_ephemeris.__main__:yogas"
+astrova-report = "astrova_ephemeris.__main__:report"
+
+[tool.setuptools]
+packages = ["astrova_ephemeris"]

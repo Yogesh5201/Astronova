@@ -1,0 +1,19 @@
+# Astrova — Ephemeris Service dependencies
+# ---------------------------------------------------------------------------
+# The ONLY astronomical dependency is the official Swiss Ephemeris, accessed
+# through the maintained `pyswisseph` binding. We deliberately do NOT depend on
+# astronomy-engine or any approximate/analytic reimplementation.
+#
+# pyswisseph (https://pypi.org/project/pyswisseph/) is a thin CPython wrapper
+# that compiles and calls the official Astrodienst Swiss Ephemeris C library.
+# It is NOT a reimplementation. License: AGPL-3.0 (inherited from upstream).
+# See README.md -> "Licensing" before shipping a commercial Astrova.
+pyswisseph>=2.10.3.2,<3
+
+# tzdata ships the IANA time-zone database as a Python package. REQUIRED on
+# Windows (and any host whose OS lacks /usr/share/zoneinfo) so that HISTORICAL
+# timezone/DST rules resolve correctly via the stdlib `zoneinfo` module.
+tzdata>=2024.1
+
+# NOTE: Testing uses only the Python standard library (`unittest`). No pytest,
+# no third-party test runner is required to run the suites in tests/.

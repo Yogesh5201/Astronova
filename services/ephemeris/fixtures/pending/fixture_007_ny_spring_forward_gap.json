@@ -1,0 +1,27 @@
+{
+  "id": "fixture_007_ny_spring_forward_gap",
+  "label": "New York — spring-forward gap (nonexistent local time)",
+  "covers": ["dst_nonexistent", "spring_forward_gap", "western_longitude", "northern_hemisphere"],
+  "birth": {
+    "date": "2023-03-12",
+    "local_time": "02:30:00",
+    "place": "New York, USA",
+    "latitude": 40.7128,
+    "longitude": -74.0060,
+    "iana_timezone": "America/New_York",
+    "time_accuracy": "exact",
+    "fold": 0
+  },
+  "calculation_config": { "zodiac": "sidereal", "ayanamsha": "lahiri", "house_system": "whole_sign", "node_type": "mean" },
+  "expected": {
+    "utc": null, "julian_day": null, "ayanamsha": null,
+    "sun_longitude": null, "moon_longitude": null, "mars_longitude": null,
+    "jupiter_longitude": null, "saturn_longitude": null,
+    "rahu_longitude": null, "ketu_longitude": null,
+    "lagna": null, "rashi": null, "moon_rashi": null,
+    "nakshatra": null, "nakshatra_pada": null, "houses": null, "dashas": null
+  },
+  "tolerances": { "longitude_arcsec": 2.0, "ayanamsha_arcsec": 2.0, "julian_day": 1e-6 },
+  "verification": { "status": "pending_verification", "source": null, "verified_at": null,
+    "notes": "02:30 local does NOT exist — the clocks jump 02:00->03:00 (EST->EDT). The engine must FLAG this (meta.dst_nonexistent=true), not silently accept it as normal. Python/zoneinfo resolves the gap deterministically to EST (UTC-5): UTC 2023-03-12T07:30:00Z. This fixture verifies the nonexistent-time path is detected and reported; the resulting chart is only meaningful once the flag is surfaced to the user." }
+}

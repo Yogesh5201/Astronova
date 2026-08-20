@@ -1,0 +1,27 @@
+{
+  "id": "fixture_006_tromso_high_latitude",
+  "label": "Tromsø, Norway — inside the Arctic Circle",
+  "covers": ["high_latitude", "arctic_circle", "ascendant_extreme_latitude", "northern_hemisphere", "non_dst"],
+  "birth": {
+    "date": "1975-01-15",
+    "local_time": "08:30:00",
+    "place": "Tromsø, Norway (69.65°N, Arctic Circle)",
+    "latitude": 69.6492,
+    "longitude": 18.9553,
+    "iana_timezone": "Europe/Oslo",
+    "time_accuracy": "exact",
+    "fold": 0
+  },
+  "calculation_config": { "zodiac": "sidereal", "ayanamsha": "lahiri", "house_system": "whole_sign", "node_type": "mean" },
+  "expected": {
+    "utc": null, "julian_day": null, "ayanamsha": null,
+    "sun_longitude": null, "moon_longitude": null, "mars_longitude": null,
+    "jupiter_longitude": null, "saturn_longitude": null,
+    "rahu_longitude": null, "ketu_longitude": null,
+    "lagna": null, "rashi": null, "moon_rashi": null,
+    "nakshatra": null, "nakshatra_pada": null, "houses": null, "dashas": null
+  },
+  "tolerances": { "longitude_arcsec": 2.0, "ayanamsha_arcsec": 2.0, "julian_day": 1e-6 },
+  "verification": { "status": "pending_verification", "source": null, "verified_at": null,
+    "notes": "Latitude 69.65°N is inside the Arctic Circle (66.5°N). CET is UTC+1 (no DST in January); UTC should be 1975-01-15T07:30:00Z. Planet longitudes are latitude-independent (geocentric) but the ASCENDANT is highly latitude-sensitive here — this fixture stresses lagna/whole-sign house computation at extreme latitude. Cross-check lagna vs trusted Jyotish software; cross-check planet longitudes vs JPL Horizons (tropical) minus Lahiri ayanamsha." }
+}
