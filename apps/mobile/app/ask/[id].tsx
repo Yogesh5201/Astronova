@@ -18,7 +18,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, FlatList, StyleSheet, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen, Text, LoadingState, EmptyState, ErrorState } from '@/components';
-import { useCharts, useConversations } from '@/stores';
+import { useCharts, useConversations, usePreferences } from '@/stores';
+import { AstrovaApiClient } from '@/api/client';
 import { createInterpreter, type ConversationContext } from '@/features/interpreter';
 import {
   MessageItem,
@@ -45,6 +46,8 @@ export default function AskThreadScreen() {
   const router = useRouter();
   const { id, seed } = useLocalSearchParams<{ id: string; seed?: string }>();
   const { getConversation, appendMessage } = useConversations();
+  const { effectiveApiBaseUrl } = usePreferences();
+  const apiClient = useMemo(() => new AstrovaApiClient({ baseUrl: effectiveApiBaseUrl }), [effectiveApiBaseUrl]);
   const { getChart } = useCharts();
 
   // One offline interpreter for the life of the screen.
@@ -107,20 +110,36 @@ export default function AskThreadScreen() {
         // 1. Persist + show the user's turn.
         const userMsg = await appendMessage(id, { role: 'user', text });
         setMessages((prev) => [...prev, userMsg]);
-
         // 2. Grounded answer, computed offline over the chart.
         const now = new Date();
-        const answer = await interpreter.answer(text, chart, { ...context, now });
+        let answer = await interpreter.answer(text, chart, { ...context, now });
 
-        // 3. Persist + show the assistant's turn (full answer kept verbatim).
-        const lead = answer.paragraphs[0] ?? 'Here is what your chart shows.';
+        // 3. Ask Gemini for the smart, conversational answer!
+        let aiText = answer.paragraphs[0] ?? 'Here is what your chart shows.';
+        if (chart) {
+          try {
+            const history = messages.map((m) => ({ role: m.role, text: m.text }));
+            const response = await apiClient.postAsk({
+              structured_chart: chart,
+              message: text,
+              history: history
+            });
+            if (response && response.trim().length > 0) {
+              aiText = response;
+              answer = { ...answer, paragraphs: [aiText], source: 'cloud' as const };
+            }
+          } catch (err) {
+            console.warn("AI fallback to local", err);
+          }
+        }
+
+        // 4. Persist + show the assistant's turn (full answer kept verbatim).
         const assistantMsg = await appendMessage(id, {
           role: 'assistant',
-          text: lead,
+          text: aiText,
           answer,
         });
         setMessages((prev) => [...prev, assistantMsg]);
-
         // 4. Advance rolling context for the next follow-up.
         setContext((prev) => nextContext(prev, answer, now));
       } catch (e) {
@@ -129,7 +148,7 @@ export default function AskThreadScreen() {
         setSending(false);
       }
     },
-    [id, sending, chart, context, interpreter, appendMessage],
+    [id, sending, chart, context, interpreter, appendMessage, apiClient, messages],
   );
 
   // Auto-send the seed question exactly once, into an empty thread.
