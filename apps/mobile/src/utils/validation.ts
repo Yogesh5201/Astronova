@@ -46,7 +46,7 @@ function parseIntStrict(raw: string): number | null {
 
 function parseFloatStrict(raw: string): number | null {
   const s = raw.trim();
-  if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+  if (s === "") return null;
   const n = Number(s);
   return Number.isFinite(n) ? n : null;
 }

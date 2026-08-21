@@ -48,9 +48,52 @@ export function PlaceField({
   onClear,
   onFieldChange,
 }: PlaceFieldProps) {
+  
   const theme = useTheme();
   const [query, setQuery] = useState('');
   const [manualOpen, setManualOpen] = useState(false);
+  const [isSearchingOnline, setIsSearchingOnline] = useState(false);
+
+  const searchOnline = async () => {
+    const q = query.trim();
+    if (!q) return;
+    setIsSearchingOnline(true);
+    try {
+      const nomRes = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=1`, {
+        headers: { 'User-Agent': 'Astrova-App/1.0' }
+      });
+      const nomData = await nomRes.json();
+      if (nomData && nomData.length > 0) {
+        const place = nomData[0];
+        const lat = parseFloat(place.lat);
+        const lon = parseFloat(place.lon);
+        
+        const tzRes = await fetch(`https://timeapi.io/api/TimeZone/coordinate?latitude=${lat}&longitude=${lon}`);
+        const tzData = await tzRes.json();
+        
+        onSelectPlace({
+          id: 'online-' + Date.now(),
+          name: place.name || q,
+          admin: '',
+          country: '',
+          cc: '',
+          lat,
+          lng: lon,
+          tz: tzData.timeZone || 'Asia/Kolkata',
+          pop: 0,
+          aliases: []
+        });
+        setQuery(place.display_name);
+      } else {
+        alert("City not found online.");
+      }
+    } catch (e) {
+      alert("Error searching online. Please try manual coordinates.");
+    } finally {
+      setIsSearchingOnline(false);
+    }
+  };
+
 
   const trimmed = query.trim();
   const results = useMemo(
