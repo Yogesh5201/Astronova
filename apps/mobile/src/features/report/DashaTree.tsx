@@ -187,9 +187,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     paddingRight: 8,
+    flexShrink: 1,
   },
   levelTag: {
     marginLeft: 8,
+    flexShrink: 1,
   },
   nowBadge: {
     marginRight: 8,

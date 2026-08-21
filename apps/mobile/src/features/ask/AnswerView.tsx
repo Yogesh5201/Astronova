@@ -7,8 +7,10 @@
  * astrology itself — the engine and its offline interpreter are the source of
  * truth. A small provenance line makes the offline, chart-grounded nature clear.
  */
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
+
+import React, { useState } from 'react';
+import { StyleSheet, View, Pressable } from 'react-native';
+
 import { Text, Divider } from '@/components';
 import { useTheme } from '@/theme';
 import { AREA_TITLE } from '@/features/analysis';
@@ -32,9 +34,13 @@ export interface AnswerViewProps {
   answer: AstrologyAnswer;
 }
 
+
 export function AnswerView({ answer }: AnswerViewProps) {
   const theme = useTheme();
   const hasNotes = answer.notes.length > 0;
+  const [expanded, setExpanded] = useState(false);
+  const hasSections = answer.sections.length > 0;
+
 
   return (
     <View>
@@ -50,17 +56,30 @@ export function AnswerView({ answer }: AnswerViewProps) {
         </Text>
       ))}
 
-      {/* Grounded supporting detail */}
-      {answer.sections.map((section, si) => (
-        <View key={`s${si}`} style={styles.section}>
-          <Text variant="overline" color="accent" style={styles.sectionHeading}>
-            {section.heading}
-          </Text>
-          {section.points.map((pt, pi) => (
-            <Bullet key={`s${si}p${pi}`}>{pt}</Bullet>
-          ))}
+      {/* Grounded supporting detail (Read more) */}
+      {hasSections ? (
+        <View style={styles.sectionContainer}>
+          <Pressable onPress={() => setExpanded(!expanded)} style={styles.expandButton}>
+            <Text variant="bodyStrong" color="accent">
+              {expanded ? 'Read less' : 'Read more (technical explanation)'}
+            </Text>
+          </Pressable>
+          {expanded && (
+            <View style={styles.expandedContent}>
+              {answer.sections.map((section, si) => (
+                <View key={`s${si}`} style={styles.section}>
+                  <Text variant="overline" color="accent" style={styles.sectionHeading}>
+                    {section.heading}
+                  </Text>
+                  {section.points.map((pt, pi) => (
+                    <Bullet key={`s${si}p${pi}`}>{pt}</Bullet>
+                  ))}
+                </View>
+              ))}
+            </View>
+          )}
         </View>
-      ))}
+      ) : null}
 
       {/* Honest notes about absent chart data */}
       {hasNotes ? (
@@ -103,4 +122,7 @@ const styles = StyleSheet.create({
   notes: { marginTop: 14 },
   noteLine: { marginTop: 4 },
   provenance: { marginTop: 6 },
+  sectionContainer: { marginTop: 16 },
+  expandButton: { paddingVertical: 8 },
+  expandedContent: { marginTop: 8 },
 });

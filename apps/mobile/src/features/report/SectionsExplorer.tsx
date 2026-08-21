@@ -103,6 +103,12 @@ function SectionRow({ report, status, last, open, onToggle }: RowProps) {
 
 export function SectionsExplorer({ report }: { report: AstrovaReport }) {
   const statuses = getSectionStatuses(report);
+
+  // Filter out absent and unavailable sections to clean up the UI
+  const visibleStatuses = statuses.filter(s => s.state === 'included');
+
+  if (visibleStatuses.length === 0) return null;
+
   // Single-open accordion: keeps the report modular rather than one long dump.
   const [openKey, setOpenKey] = useState<DerivedSection | null>(null);
   const onToggle = (key: DerivedSection) =>
@@ -116,7 +122,7 @@ export function SectionsExplorer({ report }: { report: AstrovaReport }) {
         Sections
       </Text>
       <Card padded>
-        {statuses.map((s, i) => (
+        {visibleStatuses.map((s, i) => (
           <SectionRow
             key={s.meta.key}
             report={report}
