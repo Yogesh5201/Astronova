@@ -68,8 +68,17 @@ export function PlaceField({
         const lat = parseFloat(place.lat);
         const lon = parseFloat(place.lon);
         
-        const tzRes = await fetch(`https://timeapi.io/api/TimeZone/coordinate?latitude=${lat}&longitude=${lon}`);
-        const tzData = await tzRes.json();
+        let tz = 'Asia/Kolkata';
+        // Fast-path India to skip the slow TimeZone API
+        if (!place.display_name.toLowerCase().includes('india')) {
+          try {
+            const tzRes = await fetch(`https://timeapi.io/api/TimeZone/coordinate?latitude=${lat}&longitude=${lon}`);
+            const tzData = await tzRes.json();
+            if (tzData.timeZone) tz = tzData.timeZone;
+          } catch (e) {
+            console.warn("Timezone API failed", e);
+          }
+        }
         
         onSelectPlace({
           id: 'online-' + Date.now(),
@@ -79,7 +88,7 @@ export function PlaceField({
           cc: '',
           lat,
           lng: lon,
-          tz: tzData.timeZone || 'Asia/Kolkata',
+          tz: tz,
           pop: 0,
           aliases: []
         });
