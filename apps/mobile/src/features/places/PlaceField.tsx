@@ -155,10 +155,19 @@ export function PlaceField({
         </Card>
       ) : null}
 
-      {showNoMatch ? (
-        <Text variant="caption" color="tertiary" style={styles.noMatch}>
-          No match for “{trimmed}”. Check the spelling, or enter coordinates manually below.
-        </Text>
+            {showNoMatch ? (
+        <View style={{ marginBottom: 12 }}>
+          <Text variant="caption" color="tertiary" style={styles.noMatch}>
+            No match for '{trimmed}' in offline database.
+          </Text>
+          <Button
+            title={isSearchingOnline ? "Searching global map..." : `Search the Web for '${trimmed}'`}
+            variant="secondary"
+            onPress={searchOnline}
+            disabled={isSearchingOnline}
+            style={{ marginTop: 8 }}
+          />
+        </View>
       ) : null}
 
       {hasCoords && !showResults ? (
