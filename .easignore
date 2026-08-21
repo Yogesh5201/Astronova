@@ -1,0 +1,45 @@
+# .easignore — controls what EAS Build uploads. When this file exists, EAS uses
+# it INSTEAD of .gitignore for the build archive.
+#
+# It is identical to .gitignore EXCEPT it deliberately does NOT ignore the Swiss
+# Ephemeris data files (ephe/*.se1) or the engine sources (services/ephemeris).
+# Those are needed by the withAstrovaChaquopy config plugin during EAS's server-
+# side prebuild for the `offline` profile. They are git-ignored (kept out of the
+# repo) but MUST be present in the build, so we let EAS upload them here.
+#
+# NOTE: this uploads your ~1.8 MB of .se1 data to EAS's build servers. That's
+# expected and fine for a personal build. If you build ONLY online profiles, the
+# plugin is a no-op and these files are simply unused.
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.env
+
+# --- Swiss Ephemeris data ---
+# INTENTIONALLY NOT ignoring *.se1 / ephe/ here (unlike .gitignore) so the
+# offline engine's data ships to EAS. Still ignore the alternate format:
+*.se2
+
+# --- Node / Expo ---
+node_modules/
+.expo/
+dist/
+*.log
+
+# --- Native build output (let EAS run a clean prebuild so the plugin fires) ---
+apps/mobile/android/
+apps/mobile/ios/
+*.apk
+*.aab
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

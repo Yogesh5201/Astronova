@@ -19,10 +19,10 @@ import {
   normalizeBaseUrl,
 } from './config';
 import { ApiError, apiErrorFromResponse } from './errors';
+import type { ChartCalculator, HealthStatus } from './types';
 
-export interface HealthStatus {
-  status: string;
-}
+/** Re-exported so existing imports of HealthStatus from the client still work. */
+export type { HealthStatus } from './types';
 
 export interface ApiClientOptions {
   /** Overrides the app-config base URL (e.g. the user's Settings value). */
@@ -35,7 +35,10 @@ export interface ApiClientOptions {
 
 type HttpMethod = 'GET' | 'POST';
 
-export class AstrovaApiClient {
+export class AstrovaApiClient implements ChartCalculator {
+  /** Discriminates this as the networked (HTTP) calculation source. */
+  readonly kind = 'http' as const;
+
   private baseUrl: string;
   private readonly timeoutMs: number;
   private readonly fetchImpl: typeof fetch;
@@ -71,6 +74,17 @@ export class AstrovaApiClient {
    * Calculate a chart + full report for one birth moment.
    * @throws ApiError on any transport, server, or contract failure.
    */
+  
+  async postAsk(request: { structured_chart: any; message: string; history?: any[] }, signal?: AbortSignal): Promise<string> {
+    const body = await this.request('POST', `${API_V1_PREFIX}/ask`, request, signal) as any;
+    return body.response;
+  }
+
+  async postInterpret(request: { structured_chart: any; topic: string }, signal?: AbortSignal): Promise<string> {
+    const body = await this.request('POST', `${API_V1_PREFIX}/interpret`, request, signal) as any;
+    return body.response;
+  }
+
   async postChart(request: ChartRequest, signal?: AbortSignal): Promise<AstrovaReport> {
     const body = await this.request('POST', `${API_V1_PREFIX}/charts`, request, signal);
     const problems = validateReport(body);

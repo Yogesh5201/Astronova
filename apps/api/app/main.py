@@ -28,6 +28,7 @@ from .engine_bridge import AstrovaEphemerisError
 from .errors import INTERNAL_ERROR, ApiError, classify_engine_error
 from .routes import charts as charts_routes
 from .routes import health as health_routes
+from .routes import ai as ai_routes
 
 logger = logging.getLogger("astrova.api")
 
@@ -115,6 +116,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_tags=[
             {"name": "health", "description": "Process liveness. Does not touch the engine."},
             {"name": "charts", "description": "Deterministic chart + composite report calculation."},
+            {"name": "ai", "description": "AI Astrologer interpretations."}
         ],
     )
 
@@ -133,6 +135,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Health lives at the root; the chart API is versioned under /api/v1.
     app.include_router(health_routes.router)
     app.include_router(charts_routes.router, prefix=settings.api_v1_prefix)
+    app.include_router(ai_routes.router, prefix=settings.api_v1_prefix)
 
     return app
 

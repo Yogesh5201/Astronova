@@ -1,11 +1,15 @@
 /**
- * Settings — the API address and an explainer of where data lives.
+ * Settings — how calculation happens and where data lives.
  *
- * The only real setting is the API base URL. The app ships with a default
- * (app.json → extra.apiBaseUrl); a physical device on Wi-Fi needs the dev
- * machine's LAN address instead of localhost, so the user can override it here.
- * "Test connection" probes /health with a throwaway client so the entered value
- * can be checked before saving. Everything else on this screen is informational.
+ * This screen adapts to the build's calculation source (useApi().kind):
+ *   • on-device  → fully offline (Chaquopy + Swiss Ephemeris). There is NO
+ *                  server, so the API-server section is hidden entirely and the
+ *                  screen states plainly that everything runs on the device.
+ *   • http       → the stateless Astrova server does the math; the user may need
+ *                  to point the app at their machine's LAN address, so the
+ *                  API-server section (URL field, Test, Save/Reset) is shown.
+ *
+ * Everything else is informational. No account, no cloud database, ever.
  */
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -25,6 +29,7 @@ import {
   isApiError,
   isPlausibleBaseUrl,
   configuredBaseUrl,
+  useApi,
 } from '@/api';
 
 type TestState =
@@ -35,6 +40,11 @@ type TestState =
 
 export default function SettingsScreen() {
   const theme = useTheme();
+  const api = useApi();
+  // Fully-offline build: calculation happens on the device, so there is no
+  // server to configure and the whole API-server section is irrelevant.
+  const isOnDevice = api.kind === 'on-device';
+
   const { preferences, ready, effectiveApiBaseUrl, setApiBaseUrl } = usePreferences();
 
   const [urlText, setUrlText] = useState('');
@@ -85,67 +95,95 @@ export default function SettingsScreen() {
         Settings
       </Text>
 
+      {/* Calculation source — shown for every build so it's always clear where
+          the numbers come from. */}
       <Text variant="overline" color="tertiary" style={styles.sectionHeading}>
-        API server
+        Calculation
       </Text>
       <Card padded>
         <View style={styles.currentRow}>
           <Text variant="caption" color="tertiary">
-            Currently using
+            Engine
           </Text>
-          <Badge tone={usingDefault ? 'neutral' : 'accent'} label={usingDefault ? 'Default' : 'Custom'} />
+          <Badge
+            tone={isOnDevice ? 'accent' : 'neutral'}
+            label={isOnDevice ? 'On this device' : 'Astrova server'}
+          />
         </View>
-        <Text variant="bodyStrong" style={styles.currentUrl} numberOfLines={1}>
-          {effectiveApiBaseUrl}
+        <Text variant="body" color="secondary" style={styles.paragraph}>
+          {isOnDevice
+            ? 'Charts are calculated entirely on this device with the Swiss Ephemeris. Astrova makes no network calls and needs no server — it works in airplane mode.'
+            : 'Charts are calculated by the stateless Astrova server: it computes a chart and responds, storing nothing.'}
         </Text>
-
-        <Divider spacing="lg" />
-
-        <Input
-          label="API base URL"
-          placeholder={configuredBaseUrl()}
-          autoCapitalize="none"
-          autoCorrect={false}
-          keyboardType="url"
-          value={urlText}
-          onChangeText={(t) => {
-            setUrlText(t);
-            if (test.status !== 'idle') setTest({ status: 'idle' });
-          }}
-          error={invalid ? 'Enter a full URL, e.g. http://192.168.1.20:8000' : undefined}
-          hint="Leave blank to use the app default. On a physical device, use your computer’s LAN address."
-        />
-
-        <View style={styles.buttonRow}>
-          <Button
-            title={savedFlash ? 'Saved ✓' : 'Save'}
-            onPress={() => void onSave()}
-            disabled={invalid}
-            style={styles.flexButton}
-          />
-          <Button
-            title="Test"
-            variant="secondary"
-            onPress={() => void onTest()}
-            loading={test.status === 'testing'}
-            disabled={invalid}
-            style={styles.flexButton}
-          />
-        </View>
-        {!usingDefault ? (
-          <Button title="Reset to default" variant="ghost" size="sm" onPress={() => void onReset()} style={styles.reset} />
-        ) : null}
-
-        {test.status === 'ok' || test.status === 'fail' ? (
-          <Text
-            variant="caption"
-            color={test.status === 'ok' ? 'success' : 'danger'}
-            style={styles.testResult}
-          >
-            {test.detail}
-          </Text>
-        ) : null}
       </Card>
+
+      {/* API server — only relevant when calculation is networked. A fully
+          offline build has no server, so this whole section is hidden. */}
+      {!isOnDevice ? (
+        <>
+          <Text variant="overline" color="tertiary" style={styles.sectionHeading}>
+            API server
+          </Text>
+          <Card padded>
+            <View style={styles.currentRow}>
+              <Text variant="caption" color="tertiary">
+                Currently using
+              </Text>
+              <Badge tone={usingDefault ? 'neutral' : 'accent'} label={usingDefault ? 'Default' : 'Custom'} />
+            </View>
+            <Text variant="bodyStrong" style={styles.currentUrl} numberOfLines={1}>
+              {effectiveApiBaseUrl}
+            </Text>
+
+            <Divider spacing="lg" />
+
+            <Input
+              label="API base URL"
+              placeholder={configuredBaseUrl()}
+              autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="url"
+              value={urlText}
+              onChangeText={(t) => {
+                setUrlText(t);
+                if (test.status !== 'idle') setTest({ status: 'idle' });
+              }}
+              error={invalid ? 'Enter a full URL, e.g. http://192.168.1.20:8000' : undefined}
+              hint="Leave blank to use the app default. On a physical device, use your computer’s LAN address."
+            />
+
+            <View style={styles.buttonRow}>
+              <Button
+                title={savedFlash ? 'Saved ✓' : 'Save'}
+                onPress={() => void onSave()}
+                disabled={invalid}
+                style={styles.flexButton}
+              />
+              <Button
+                title="Test"
+                variant="secondary"
+                onPress={() => void onTest()}
+                loading={test.status === 'testing'}
+                disabled={invalid}
+                style={styles.flexButton}
+              />
+            </View>
+            {!usingDefault ? (
+              <Button title="Reset to default" variant="ghost" size="sm" onPress={() => void onReset()} style={styles.reset} />
+            ) : null}
+
+            {test.status === 'ok' || test.status === 'fail' ? (
+              <Text
+                variant="caption"
+                color={test.status === 'ok' ? 'success' : 'danger'}
+                style={styles.testResult}
+              >
+                {test.detail}
+              </Text>
+            ) : null}
+          </Card>
+        </>
+      ) : null}
 
       <Text variant="overline" color="tertiary" style={styles.sectionHeading}>
         Your data
@@ -156,13 +194,14 @@ export default function SettingsScreen() {
           no cloud database — nothing is uploaded.
         </Text>
         <Text variant="body" color="secondary" style={styles.paragraph}>
-          The server is contacted solely to calculate a chart. It is stateless: it computes and
-          responds, storing nothing.
+          {isOnDevice
+            ? 'No server is ever contacted — calculation included. Everything happens on this device.'
+            : 'The server is contacted solely to calculate a chart. It is stateless: it computes and responds, storing nothing.'}
         </Text>
       </Card>
 
       <Text variant="caption" color="tertiary" align="center" style={styles.version}>
-        Astrova · local-first
+        {isOnDevice ? 'Astrova · fully offline' : 'Astrova · local-first'}
       </Text>
     </Screen>
   );

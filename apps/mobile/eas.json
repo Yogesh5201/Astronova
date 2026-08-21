@@ -17,6 +17,15 @@
         "buildType": "apk"
       }
     },
+    "offline": {
+      "extends": "preview",
+      "env": {
+        "ASTROVA_OFFLINE": "1"
+      },
+      "android": {
+        "buildType": "apk"
+      }
+    },
     "production": {
       "autoIncrement": true,
       "android": {

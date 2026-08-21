@@ -1,0 +1,27 @@
+# Docker uses THIS file (not .gitignore) to decide what to send to the build
+# context. Keep it lean: the API image needs only apps/api, services/ephemeris,
+# and ephe/. Everything below is irrelevant to the calculator.
+
+.git
+.idea
+.vscode
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+*.log
+
+# The Expo mobile app and the JS/TS packages are not part of the API image.
+node_modules/
+**/node_modules/
+apps/mobile/
+packages/
+.expo/
+dist/
+
+# Local Python virtual environments (never ship these).
+**/.venv/
+**/venv/
+**/env/
+
+# NOTE: ephe/ is intentionally NOT ignored — the .se1 data files must be copied
+# into the image so the engine runs in real swieph mode.

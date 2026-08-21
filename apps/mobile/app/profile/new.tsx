@@ -1,11 +1,14 @@
 /**
- * New chart — capture birth details, calculate via the stateless API, and save
- * the result locally.
+ * New chart — capture birth details, calculate, and save the result locally.
  *
- * Validation runs on-device first (instant feedback), but the server remains
- * authoritative. Calculation is the only network call in the app; on success
- * the profile + report are persisted locally and we jump straight to the saved
- * chart. Nothing astrological is computed here.
+ * Validation runs on-device first (instant feedback). Calculation goes through
+ * whichever engine the app is configured with — the embedded on-device engine
+ * on offline builds, or the stateless API otherwise; either way the profile +
+ * report are persisted locally and we jump straight to the saved chart.
+ *
+ * Birth place is resolved from an offline city dataset (see PlaceField), so the
+ * user never has to type latitude, longitude, or a timezone by hand. Nothing
+ * astrological is computed on this screen.
  */
 import React, { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -22,6 +25,7 @@ import {
 import { useTheme } from '@/theme';
 import { isApiError } from '@/api';
 import { useCreateChart } from '@/features/chart';
+import { PlaceField, formatPlaceLabel, type Place } from '@/features/places';
 import { validateBirthForm, type BirthFormValues, type BirthFieldError } from '@/utils/validation';
 import type { TimeAccuracy } from '@/contract';
 
@@ -62,6 +66,44 @@ export default function NewChartScreen() {
       if (error) reset();
     },
     [error, reset],
+  );
+
+  // Resolve a picked place into the form's coordinate/timezone/label fields in
+  // one shot, clearing any prior coordinate errors.
+  const selectPlace = useCallback(
+    (place: Place) => {
+      setForm((prev) => ({
+        ...prev,
+        latitude: String(place.lat),
+        longitude: String(place.lng),
+        ianaTimezone: place.tz,
+        placeLabel: formatPlaceLabel(place),
+      }));
+      setErrors((prev) => ({
+        ...prev,
+        latitude: undefined,
+        longitude: undefined,
+        ianaTimezone: undefined,
+      }));
+      if (error) reset();
+    },
+    [error, reset],
+  );
+
+  const clearPlace = useCallback(() => {
+    setForm((prev) => ({
+      ...prev,
+      latitude: '',
+      longitude: '',
+      ianaTimezone: '',
+      placeLabel: '',
+    }));
+    if (error) reset();
+  }, [error, reset]);
+
+  const changePlaceField = useCallback(
+    (key: 'latitude' | 'longitude' | 'ianaTimezone', value: string) => setField(key, value),
+    [setField],
   );
 
   const apiError = useMemo(() => {
@@ -129,12 +171,19 @@ export default function NewChartScreen() {
         returnKeyType="next"
       />
 
-      <Input
-        label="Birth place"
-        placeholder="e.g. Bhopal, India (optional)"
-        value={form.placeLabel}
-        onChangeText={(t) => setField('placeLabel', t)}
-        autoCapitalize="words"
+      <PlaceField
+        placeLabel={form.placeLabel}
+        latitude={form.latitude}
+        longitude={form.longitude}
+        ianaTimezone={form.ianaTimezone}
+        errors={{
+          latitude: errors.latitude,
+          longitude: errors.longitude,
+          ianaTimezone: errors.ianaTimezone,
+        }}
+        onSelectPlace={selectPlace}
+        onClear={clearPlace}
+        onFieldChange={changePlaceField}
       />
 
       <Text variant="label" color="tertiary" style={styles.groupLabel}>
@@ -213,44 +262,6 @@ export default function NewChartScreen() {
         style={styles.segment}
       />
 
-      <Text variant="label" color="tertiary" style={styles.groupLabel}>
-        COORDINATES
-      </Text>
-      <View style={styles.row}>
-        <Input
-          label="Latitude"
-          required
-          placeholder="23.2599"
-          keyboardType="numbers-and-punctuation"
-          value={form.latitude}
-          onChangeText={(t) => setField('latitude', t)}
-          error={errors.latitude}
-          containerStyle={styles.cellWide}
-        />
-        <Input
-          label="Longitude"
-          required
-          placeholder="77.4126"
-          keyboardType="numbers-and-punctuation"
-          value={form.longitude}
-          onChangeText={(t) => setField('longitude', t)}
-          error={errors.longitude}
-          containerStyle={styles.cellWide}
-        />
-      </View>
-
-      <Input
-        label="Time zone (IANA)"
-        required
-        placeholder="Asia/Kolkata"
-        autoCapitalize="none"
-        autoCorrect={false}
-        value={form.ianaTimezone}
-        onChangeText={(t) => setField('ianaTimezone', t)}
-        error={errors.ianaTimezone}
-        hint="The IANA zone for the birth place, e.g. Asia/Kolkata or America/New_York."
-      />
-
       <Button
         title="Calculate chart"
         onPress={() => void handleSubmit()}
@@ -275,7 +286,6 @@ const styles = StyleSheet.create({
   groupLabel: { marginTop: 20, marginBottom: 8 },
   row: { flexDirection: 'row', marginHorizontal: -6 },
   cell: { flex: 1, marginHorizontal: 6 },
-  cellWide: { flex: 1, marginHorizontal: 6 },
   segment: { marginTop: 20 },
   submit: { marginTop: 32 },
   footnote: { marginTop: 16, paddingHorizontal: 8 },

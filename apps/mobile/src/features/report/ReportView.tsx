@@ -9,14 +9,13 @@
  */
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Card, Text, Badge, SignGlyph } from '@/components';
+import { Card, Text, Badge, SignGlyph , KundliChart } from '@/components';
 import { useTheme } from '@/theme';
 import type { AstrovaReport, BirthDataInput } from '@/contract';
 import {
   getAscendant,
   getPlanets,
   getHouses,
-  getDashaSequence,
   getCalculationMeta,
   getHighlights,
   formatSignDegree,
@@ -26,8 +25,10 @@ import {
   type PlanetRow,
   type AngleInfo,
 } from './readers';
-import { SectionsOverview } from './SectionsOverview';
+import { SectionsExplorer } from './SectionsExplorer';
+import { DashaTree } from './DashaTree';
 import { VerificationCard } from './VerificationCard';
+import { LifeAreasHub } from './LifeAreasHub';
 
 export interface ReportViewProps {
   report: AstrovaReport;
@@ -269,40 +270,6 @@ function Houses({ report }: { report: AstrovaReport }) {
 
 // --- dasha ----------------------------------------------------------------- //
 
-function DashaTimeline({ report }: { report: AstrovaReport }) {
-  const theme = useTheme();
-  const rows = getDashaSequence(report);
-  if (rows.length === 0) return null;
-  return (
-    <View>
-      <SectionHeading>Vimśottarī daśā</SectionHeading>
-      <Card padded>
-        {rows.map((d, i) => (
-          <View
-            key={d.key}
-            style={[
-              styles.dashaRow,
-              {
-                borderTopWidth: i === 0 ? 0 : theme.borderWidth.hairline,
-                borderTopColor: theme.colors.border.default,
-              },
-            ]}
-          >
-            <Text variant="bodyStrong" style={styles.flex} numberOfLines={1}>
-              {d.lord ?? '—'}
-            </Text>
-            {d.start || d.end ? (
-              <Text variant="degreeSm" color="tertiary">
-                {d.start ?? '…'} – {d.end ?? '…'}
-              </Text>
-            ) : null}
-          </View>
-        ))}
-      </Card>
-    </View>
-  );
-}
-
 // --- calculation meta ------------------------------------------------------ //
 
 function MetaRow({ label, value }: { label: string; value?: string }) {
@@ -342,6 +309,33 @@ function CalculationCard({ report }: { report: AstrovaReport }) {
   );
 }
 
+
+function VisualChart({ report }: { report: AstrovaReport }) {
+  const houses = getHouses(report);
+  const planets = getPlanets(report);
+  if (houses.length === 0) return null;
+  
+  const houseData: Record<number, any> = {};
+  houses.forEach(h => {
+    houseData[h.house] = {
+      houseNumber: h.house,
+      sign: h.signNumber,
+      planets: []
+    };
+  });
+  planets.forEach(p => {
+    if (p.house && houseData[p.house]) {
+      houseData[p.house].planets.push(p.name);
+    }
+  });
+  
+  return (
+    <View style={{ alignItems: 'center', marginVertical: 16 }}>
+      <KundliChart houses={houseData} size={320} />
+    </View>
+  );
+}
+
 // --- compose --------------------------------------------------------------- //
 
 export function ReportView({ report, profileName, label, birth, createdAt }: ReportViewProps) {
@@ -353,16 +347,19 @@ export function ReportView({ report, profileName, label, birth, createdAt }: Rep
     <View style={styles.container}>
       <ReportHeader profileName={profileName} label={label} birth={birth} createdAt={createdAt} />
       <AscendantHero ascendant={ascendant} planets={planets} />
+      <VisualChart report={report} />
       <Spacer />
       <Highlights items={highlights} />
+      <Spacer />
+      <LifeAreasHub report={report} />
       <Spacer />
       <PlanetsTable planets={planets} />
       <Spacer />
       <Houses report={report} />
       <Spacer />
-      <DashaTimeline report={report} />
+      <DashaTree report={report} />
       <Spacer />
-      <SectionsOverview report={report} />
+      <SectionsExplorer report={report} />
       <Spacer />
       <CalculationCard report={report} />
       <Spacer />
@@ -415,8 +412,7 @@ const styles = StyleSheet.create({
   },
   houseNum: { width: 22, textAlign: 'right', marginRight: 8 },
 
-  dashaRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 },
-
   metaRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 5 },
   metaValue: { flex: 1, textAlign: 'right', marginLeft: 16 },
 });
+

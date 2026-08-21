@@ -25,6 +25,13 @@ export const StorageKeys = {
   chartItem: (id: string): string => `${PREFIX}:charts:item:${id}`,
   /** Prefix used to find all per-chart item keys. */
   chartItemPrefix: `${PREFIX}:charts:item:`,
+
+  /** Single blob: array of lightweight conversation summaries (the Ask Astrova list). */
+  conversationIndex: `${PREFIX}:conversations:index`,
+  /** Per-conversation blob: the full thread with messages (loaded on demand). */
+  conversationItem: (id: string): string => `${PREFIX}:conversations:item:${id}`,
+  /** Prefix used to find all per-conversation item keys. */
+  conversationItemPrefix: `${PREFIX}:conversations:item:`,
 } as const;
 
 /** True if a key belongs to the current schema namespace. */

@@ -7,6 +7,11 @@
  * truth; these modules only read and lay out what the engine produced.
  */
 export { ReportView, type ReportViewProps } from './ReportView';
+export { LifeAreasHub, type LifeAreasHubProps } from './LifeAreasHub';
+export { AreaReadingCard, type AreaReadingCardProps } from './AreaReadingCard';
+export { DashaTree, type DashaTreeProps } from './DashaTree';
+export { SectionsExplorer } from './SectionsExplorer';
+export { SectionDetail, type SectionDetailProps } from './SectionDetail';
 export { SectionsOverview } from './SectionsOverview';
 export { VerificationCard } from './VerificationCard';
 export {
@@ -18,3 +23,5 @@ export {
   type SectionStatus,
 } from './sections';
 export * from './readers';
+export * from './sectionReaders';
+export * from './dashaTreeReader';

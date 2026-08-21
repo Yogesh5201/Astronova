@@ -1,0 +1,31 @@
+# Render Blueprint for the Astrova calculation API.
+#
+# In the Render dashboard choose:  New  →  Blueprint  →  connect this repo.
+# Render reads this file, builds the Dockerfile, and provisions a FREE web
+# service with a public HTTPS URL. $PORT is injected automatically, and the
+# health check keeps deploys honest.
+#
+# The service is stateless (no database, no disk, no auth) — it only calculates.
+
+services:
+  - type: web
+    name: astrova-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    # Closest free region to India; change to oregon/frankfurt/ohio/virginia
+    # in the dashboard if you prefer.
+    region: singapore
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Real Swiss Ephemeris, pointed at the .se1 files baked into the image.
+      - key: ASTROVA_EPHEMERIS_MODE
+        value: swieph
+      - key: ASTROVA_EPHE_PATH
+        value: /app/ephe
+      # A native app doesn't send an Origin, so CORS is irrelevant to the phone;
+      # '*' is safe here because the API is stateless and uses no cookies/auth.
+      # Lock this to a browser origin only if you ever call it from a website.
+      - key: ASTROVA_API_CORS_ORIGINS
+        value: "*"

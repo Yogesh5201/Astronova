@@ -41,6 +41,7 @@ function RootStack() {
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="profile/new" options={{ title: 'New chart', presentation: 'modal' }} />
       <Stack.Screen name="chart/[id]" options={{ title: 'Chart' }} />
+      <Stack.Screen name="ask/[id]" options={{ title: 'Ask Astrova' }} />
       <Stack.Screen name="+not-found" options={{ title: 'Not found' }} />
     </Stack>
   );

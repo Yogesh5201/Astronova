@@ -15,6 +15,11 @@ import type {
   SaveChartInput,
   Preferences,
   PreferencesPatch,
+  ConversationRecord,
+  ConversationSummary,
+  NewConversationInput,
+  NewMessageInput,
+  Message,
 } from '@/models';
 
 export interface ProfileRepository {
@@ -41,9 +46,26 @@ export interface PreferencesRepository {
   update(patch: PreferencesPatch): Promise<Preferences>;
 }
 
+export interface ConversationRepository {
+  /** Lightweight list entries for the Ask Astrova history screen (newest first). */
+  listSummaries(): Promise<ConversationSummary[]>;
+  /** Full thread with all messages. */
+  get(id: string): Promise<ConversationRecord | null>;
+  /** Start a new (empty) conversation. */
+  create(input?: NewConversationInput): Promise<ConversationRecord>;
+  /** Append a turn; bumps updatedAt, sets the title from the first message, updates the index. */
+  appendMessage(id: string, input: NewMessageInput): Promise<Message>;
+  /** Rename a thread. */
+  rename(id: string, title: string): Promise<void>;
+  delete(id: string): Promise<void>;
+  /** Cascade delete when a profile is removed. */
+  deleteByProfile(profileId: string): Promise<void>;
+}
+
 /** The full set of repositories the app is wired with. */
 export interface Repositories {
   profiles: ProfileRepository;
   charts: ChartRepository;
   preferences: PreferencesRepository;
+  conversations: ConversationRepository;
 }

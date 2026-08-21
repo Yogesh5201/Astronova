@@ -25,4 +25,5 @@ export {
   type ApiClientOptions,
   type HealthStatus,
 } from './client';
+export type { ChartCalculator, CalculatorKind } from './types';
 export { ApiProvider, useApi, type ApiProviderProps } from './ApiProvider';

@@ -29,6 +29,7 @@ from . import dasha as _dasha
 from . import vargas as _vargas
 from . import aspects as _aspects
 from . import dignities as _dignities
+from . import combustion as _combustion
 from . import ashtakavarga as _ashtakavarga
 from . import gochara as _gochara
 from . import shadbala as _shadbala
@@ -174,6 +175,38 @@ def planetary_aspects(chart: StructuredChart, *,
     }
 
 
+def _combustion_block(chart: StructuredChart) -> dict:
+    """Combustion (asta) states for the chart's combustible grahas — a PURE
+    derivation from positions ALREADY in the chart (each graha's and the Sun's
+    sidereal longitude, plus the retrograde flag). It rides inside the dignities
+    payload because combustion is a classical graha-condition alongside dignity;
+    it adds no astronomical data and does not change the report's section set (so
+    no contract/version change). Degrades honestly to ``{available: False, ...}``
+    when the Sun is absent from a partial chart — never fabricated.
+    """
+    sun = next((p for p in chart.planets if p.body_id == _combustion.REFERENCE), None)
+    if sun is None:
+        return {"available": False,
+                "reason": "combustion requires the Sun's position (absent from this chart)"}
+    states = {
+        p.body_id: _combustion.combustion_state(
+            p.body_id, p.sidereal_longitude, sun.sidereal_longitude,
+            retrograde=bool(p.retrograde),
+        )
+        for p in chart.planets if p.body_id in _combustion.COMBUSTIBLE
+    }
+    excluded = sorted({
+        p.body_id for p in chart.planets
+        if p.body_id == _combustion.REFERENCE or p.body_id in _combustion.NODES
+    })
+    return {
+        "conventions": _combustion.conventions(),
+        "reference": _combustion.REFERENCE,
+        "states": states,
+        "excluded": {"bodies": excluded, "reason": _combustion.EXCLUSION_REASON},
+    }
+
+
 def planetary_dignities(chart: StructuredChart) -> dict:
     """Compute classical dignities & relationships for a chart's classical grahas.
 
@@ -190,6 +223,9 @@ def planetary_dignities(chart: StructuredChart) -> dict:
           "dignities":              {graha: {..dignity_at result..}},
           "compound_relationships": [{planet, other, natural, temporal,
                                       score, relation}, ...],   # panchadha maitri
+          "combustion":             {reference:"sun", states:{graha:{separation,
+                                      orb, combust, retrograde, ...}}, excluded,
+                                      conventions} OR {available:False, reason},
           "excluded":               {"bodies": [...], "reason": "..."},
         }
 
@@ -216,6 +252,7 @@ def planetary_dignities(chart: StructuredChart) -> dict:
         "conventions": _dignities.conventions(),
         "dignities": dig,
         "compound_relationships": compound,
+        "combustion": _combustion_block(chart),
         "excluded": {
             "bodies": excluded,
             "reason": "nodal (Rahu/Ketu) dignities are disputed and out of scope",
@@ -789,3 +826,11 @@ def full_report(
         "highlights": _report.build_highlights(chart_dict, sections),
         "verification": _report.aggregate_verification(section_conv),
     }
+
+
+def compatibility_report(boy_chart: StructuredChart, girl_chart: StructuredChart) -> dict:
+    """Generates the 36-point Ashtakoota compatibility report from two natal charts."""
+    from .compatibility import calculate_ashtakoota
+    boy_moon = boy_chart.longitude("moon")
+    girl_moon = girl_chart.longitude("moon")
+    return calculate_ashtakoota(boy_moon, girl_moon)

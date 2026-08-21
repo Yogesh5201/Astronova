@@ -81,7 +81,15 @@ export default function ChartsHome() {
         onPress={() => router.push('/profile/new')}
         style={styles.newButton}
       />
+
+      <Button
+        title="Check Compatibility"
+        onPress={() => router.push('/compatibility')}
+        variant="secondary"
+        style={styles.newButton}
+      />
     </View>
+
   );
 
   // First load (no data yet) → full-screen states.

@@ -1,0 +1,41 @@
+# Chaquopy build recipe for pyswisseph (Swiss Ephemeris Python binding).
+#
+# Chaquopy cannot COMPILE C extensions during `pip install`; it can only install
+# a package that already has a compatible prebuilt wheel. pyswisseph ships only
+# as an sdist, so we build the wheel ourselves with Chaquopy's OWN build system
+# (which guarantees the wheel matches Chaquopy's target Python ABI).
+#
+# This directory is dropped into a Chaquopy checkout at:
+#     server/pypi/packages/pyswisseph/
+# and built with (see ../build-wheel.sh):
+#     python3 build-wheel.py --python 3.12 --abi arm64-v8a pyswisseph
+#
+# SCHEMA NOTE: the fields below follow Chaquopy's server/pypi recipe format. It
+# resembles conda meta.yaml. If the Chaquopy version you check out uses a
+# different schema, open an existing small native recipe under
+# server/pypi/packages/ (pick one that builds a self-contained C extension with
+# no third-party native deps) and copy its shape, keeping the version pin below.
+
+package:
+  name: pyswisseph
+  version: "2.10.3.2"
+
+build:
+  number: 0
+
+# pyswisseph bundles the Swiss Ephemeris C sources ("Using internal libswe" in
+# its setup.py output), so the extension has NO third-party native-library
+# dependencies. It needs only the target Python headers, which Chaquopy's build
+# environment supplies for the chosen --python / --abi.
+#
+# Therefore this recipe needs NO `requirements:` block at all — it matches
+# Chaquopy's own minimal C-extension recipes (e.g. bcrypt), which are just
+# `package` + `build`. IMPORTANT: never list `python` as a requirement — Chaquopy
+# supplies Python via the downloaded target, and build-wheel.py would otherwise
+# try to `pip install python` (which fails). Build/host requirements are
+# pip-installable packages only (e.g. cython, numpy); pyswisseph needs none.
+#
+# If the build fails while probing/linking sqlite3 (setup.py prints "pkg-config
+# has found libsqlite3-dev"), that detection is for optional tooling, not the
+# core extension. See ../README.md → "Troubleshooting: sqlite3" for the patch to
+# force the internal, sqlite-free build.

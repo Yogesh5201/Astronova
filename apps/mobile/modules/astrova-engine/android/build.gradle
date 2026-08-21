@@ -1,0 +1,38 @@
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+group = 'expo.modules.astrovaengine'
+version = '0.1.0'
+
+// Wire up the Expo Modules build helpers (safeExtGet, useCoreDependencies, the
+// Kotlin Expo Modules plugin). This is the standard header a local Expo module
+// gets from `create-expo-module --local`; it links this library against
+// expo-modules-core so the `Module { }` DSL used in AstrovaEngineModule.kt works.
+def expoModulesCorePlugin = new File(
+  project(":expo-modules-core").projectDir.absolutePath,
+  "ExpoModulesCorePlugin.gradle"
+)
+apply from: expoModulesCorePlugin
+applyKotlinExpoModulesCorePlugin()
+useCoreDependencies()
+
+android {
+  namespace "expo.modules.astrovaengine"
+  compileSdkVersion safeExtGet("compileSdkVersion", 34)
+
+  defaultConfig {
+    minSdkVersion safeExtGet("minSdkVersion", 24)
+    targetSdkVersion safeExtGet("targetSdkVersion", 34)
+  }
+
+  // NOTE: We intentionally declare NO dependency on Chaquopy here. The Chaquopy
+  // runtime is applied to the *application* module by the withAstrovaChaquopy
+  // config plugin, and AstrovaEngineModule.kt reaches it via reflection at
+  // runtime. Keeping this module Chaquopy-free means it always compiles, even
+  // in builds that don't apply the plugin (the engine just reports unavailable
+  // and the app falls back to the HTTP calculator).
+
+  lintOptions {
+    abortOnError false
+  }
+}

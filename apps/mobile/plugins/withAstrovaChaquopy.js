@@ -38,6 +38,7 @@ const {
   withProjectBuildGradle,
   withAppBuildGradle,
   withSettingsGradle,
+  withGradleProperties,
 } = require('expo/config-plugins');
 const fs = require('fs');
 const path = require('path');
@@ -326,6 +327,21 @@ function withChaquopyApp(config) {
       `$1\n        ndk { abiFilters ${abiList} } // ${MARKER}:abi`,
     );
 
+    // 4b-2. Ship the Swiss Ephemeris .se1 files UNCOMPRESSED.
+    //
+    // AAPT compresses assets by default. A COMPRESSED asset cannot be opened
+    // with AssetManager.openFd() — it throws FileNotFoundException ("… it is
+    // probably compressed") — which is exactly the failure that made on-device
+    // calculation fail before. The native module now extracts via
+    // assets.open() (which tolerates compression), so this is belt-and-braces:
+    // it keeps the data uncompressed so extraction is a plain, fast byte copy
+    // and the openFd() failure mode can never reappear. `noCompress 'se1'` is a
+    // suffix match, so it covers every *.se1 file. Injected into `android { }`.
+    contents = contents.replace(
+      /(\nandroid\s*{)/,
+      `$1\n    androidResources { noCompress 'se1' } // ${MARKER}:nocompress`,
+    );
+
     // 4c. Append the chaquopy { } config block (Python deps). src/main/python is
     // the default source dir, so we only declare pip requirements here.
     //
@@ -385,6 +401,42 @@ ${pipLines.join('\n')}
   });
 }
 
+// ── 5. gradle.properties: restrict the whole build to our wheel's ABI(s) ─────
+
+/**
+ * Pin `reactNativeArchitectures` to exactly ABI_FILTERS (arm64-v8a).
+ *
+ * WHY THIS IS REQUIRED, not optional: in a React Native / Expo Android build the
+ * set of ABIs is driven by the `reactNativeArchitectures` Gradle property (the
+ * template default is `armeabi-v7a,arm64-v8a,x86,x86_64`). That property
+ * OVERRIDES a manual `ndk { abiFilters ... }` in defaultConfig, so on the first
+ * offline build the app compiled for all four ABIs. Chaquopy then tried to pip-
+ * install pyswisseph once PER ABI — it used our wheel for arm64-v8a (success),
+ * but for armeabi-v7a/x86/x86_64 there is no wheel, so it fell back to the PyPI
+ * sdist and died with "Chaquopy cannot compile native code".
+ *
+ * We ship a single arm64-v8a wheel (that covers every modern 64-bit device),
+ * so the build must target ONLY that ABI. Setting the property here is the
+ * canonical RN lever and makes CMake, native-lib packaging, AND Chaquopy all
+ * agree on the one ABI we have a wheel for. To also support an x86_64 emulator,
+ * build a second wheel for that ABI and add it to both ABI_FILTERS and here.
+ */
+function withArchitecturesRestrictedToWheelAbi(config) {
+  return withGradleProperties(config, (cfg) => {
+    const value = ABI_FILTERS.join(',');
+    const KEY = 'reactNativeArchitectures';
+    const existing = cfg.modResults.find(
+      (item) => item.type === 'property' && item.key === KEY,
+    );
+    if (existing) {
+      existing.value = value; // e.g. "arm64-v8a"
+    } else {
+      cfg.modResults.push({ type: 'property', key: KEY, value });
+    }
+    return cfg;
+  });
+}
+
 // ── compose ──────────────────────────────────────────────────────────────────
 
 /** @param {import('expo/config').ExpoConfig} config */
@@ -401,5 +453,6 @@ module.exports = function withAstrovaChaquopy(config) {
   config = withChaquopyBuildscript(config);
   config = withChaquopySettings(config);
   config = withChaquopyApp(config);
+  config = withArchitecturesRestrictedToWheelAbi(config);
   return config;
 };
