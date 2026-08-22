@@ -8,8 +8,8 @@ async def ask_astrova(structured_chart: dict, user_message: str, history: List[D
     if not api_key or api_key == "dummy":
         return "I am currently unable to interpret your chart (Missing Gemini API Key)."
 
-    # HARDCODING to 'gemini-1.5-pro-latest' to bypass any user environment variable errors!
-    model_name = "gemini-1.5-pro-latest"
+    # HARDCODING to 'gemini-1.5-flash-latest' to bypass any user environment variable errors!
+    model_name = "gemini-1.5-flash-latest"
     
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
     
