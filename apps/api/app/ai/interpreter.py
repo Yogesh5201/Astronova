@@ -9,11 +9,9 @@ def _get_client() -> AsyncOpenAI:
     return AsyncOpenAI(api_key=api_key, base_url=base_url)
 
 async def ask_astrova(structured_chart: dict, user_message: str, history: List[Dict[str, str]] = None) -> str:
-    """
-    Queries the AI Astrologer.
-    """
     client = _get_client()
-    model = os.getenv("ASTROVA_AI_MODEL", "gemini-1.5-pro")
+    # Changed to gemini-1.5-pro-latest to fix model not found error
+    model = os.getenv("ASTROVA_AI_MODEL", "gemini-1.5-pro-latest")
     
     system_prompt = build_system_prompt(structured_chart)
     
@@ -34,7 +32,6 @@ async def ask_astrova(structured_chart: dict, user_message: str, history: List[D
         return response.choices[0].message.content
     except Exception as e:
         print(f"AI Engine Error: {e}")
-        # Return the actual error to the user so we can debug it
         return f"I am currently unable to interpret your chart due to a cosmic interruption (AI service unavailable). DEBUG ERROR: {str(e)}"
 
 async def interpret_specific(structured_chart: dict, topic: str) -> str:
