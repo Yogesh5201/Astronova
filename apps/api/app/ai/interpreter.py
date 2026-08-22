@@ -34,7 +34,7 @@ async def ask_astrova(structured_chart: dict, user_message: str, history: List[D
             model=model,
             messages=messages,
             temperature=0.7,
-            max_tokens=800
+            max_tokens=2500
         )
         return response.choices[0].message.content
     except Exception as e:
