@@ -13,6 +13,7 @@ CRITICAL INSTRUCTIONS:
 3. Be highly technical. Mention D10 (Dasamsa), Yogakarakas, and exact planetary dignities.
 4. DO NOT use markdown asterisks (`**`) or hashes (`#`). Just use uppercase text for headers and standard text. Use dashes (`-`) for bullet points.
 5. NEVER say "I cannot predict" or "As an AI". Give the reading confidently.
+6. ALWAYS REPLY IN ENGLISH ONLY, regardless of the user's name or any other language factors.
 
 Here is the user's structured birth chart data:
 {chart_data}
@@ -21,6 +22,5 @@ Answer the user's question immediately following the exact structure above.
 """
 
 def build_system_prompt(structured_chart: dict) -> str:
-    """Builds the strict system prompt injecting the deterministic chart data."""
     chart_json = json.dumps(structured_chart, indent=2, ensure_ascii=False)
     return SYSTEM_PROMPT_TEMPLATE.format(chart_data=chart_json)
