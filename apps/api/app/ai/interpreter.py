@@ -4,21 +4,18 @@ from typing import List, Dict, Any
 from .prompts import build_system_prompt
 
 async def ask_astrova(structured_chart: dict, user_message: str, history: List[Dict[str, str]] = None) -> str:
-    """
-    Queries the AI Astrologer natively via Google Gemini API.
-    """
-    api_key = os.getenv("ASTROVA_AI_API_KEY", "")
+    api_key = os.getenv("ASTROVA_AI_API_KEY", "").strip()
     if not api_key or api_key == "dummy":
         return "I am currently unable to interpret your chart (Missing Gemini API Key)."
 
-    # The user can set ASTROVA_AI_MODEL in Render, but we default to gemini-1.5-flash
-    model_name = os.getenv("ASTROVA_AI_MODEL", "gemini-1.5-flash").replace("models/", "")
+    # Strip any accidental whitespace from the environment variable!
+    # Default to "gemini-pro" which is Google's auto-updating alias for the latest stable model.
+    model_name = os.getenv("ASTROVA_AI_MODEL", "gemini-pro").replace("models/", "").strip()
     
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
     
     system_prompt = build_system_prompt(structured_chart)
     
-    # Gemini requires system instructions in a separate field for 1.5 models
     payload = {
         "systemInstruction": {
             "parts": [{"text": system_prompt}]
@@ -31,7 +28,6 @@ async def ask_astrova(structured_chart: dict, user_message: str, history: List[D
     }
     
     if history:
-        # Gemini expects "user" and "model" roles
         for msg in history:
             role = "model" if msg["role"] == "assistant" else "user"
             payload["contents"].append({
