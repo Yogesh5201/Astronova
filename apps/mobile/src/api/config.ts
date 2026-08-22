@@ -12,7 +12,7 @@ import Constants from 'expo-constants';
 export const API_V1_PREFIX = '/api/v1';
 
 /** Default per-request timeout. Chart calculation is fast, but allow headroom. */
-export const DEFAULT_TIMEOUT_MS = 20_000;
+export const DEFAULT_TIMEOUT_MS = 60_000; // Increased to 60s to allow Render cold starts
 
 /** Used only if app config carries no apiBaseUrl. */
 export const FALLBACK_BASE_URL = 'http://127.0.0.1:8000';
